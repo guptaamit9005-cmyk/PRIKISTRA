@@ -1,0 +1,361 @@
+
+{% extends "base.html" %}
+
+{% block title %}Community Blogs | Prikistra{% endblock %}
+
+{% block extra_css %}
+<style>
+.blog-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 20px;
+    color: white;
+}
+
+.blog-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.blog-header h1 {
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.blog-header span {
+    color: #a78bfa;
+}
+
+.blog-header p {
+    color: #aaa;
+    margin-top: 10px;
+}
+
+.blog-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.blog-actions h2 {
+    font-size: 23px;
+}
+
+.blog-actions a {
+    background: #8b5cf6;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.blog-actions a:hover {
+    background: #7c3aed;
+    transform: translateY(-2px);
+}
+
+.blog-filter {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.blog-filter input,
+.blog-filter select {
+    padding: 12px;
+    background: #15151f;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 8px;
+    outline: none;
+}
+
+.blog-filter input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.blog-filter input:focus,
+.blog-filter select:focus {
+    border-color: #8b5cf6;
+}
+
+.blog-filter button {
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.blog-filter button:hover {
+    background: #7c3aed;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 22px;
+}
+
+.blog-card {
+    background: #14141e;
+    border: 1px solid #292938;
+    padding: 24px;
+    border-radius: 14px;
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    border-color: #8b5cf6;
+}
+
+.blog-category {
+    color: #c4b5fd;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.blog-card h2 {
+    font-size: 21px;
+    margin: 13px 0;
+    color: #fff;
+}
+
+.blog-card p {
+    color: #aaa;
+    line-height: 1.7;
+    flex-grow: 1;
+}
+
+.blog-meta {
+    color: #888;
+    font-size: 13px;
+    margin: 15px 0;
+    line-height: 1.7;
+}
+
+.read-link {
+    color: #a78bfa;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.read-link:hover {
+    color: #c4b5fd;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #aaa;
+    padding: 45px 20px;
+    background: #14141e;
+    border: 1px dashed #444;
+    border-radius: 14px;
+}
+
+.empty-state h2 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+@media(max-width: 600px) {
+
+    .blog-container {
+        padding: 30px 15px;
+    }
+
+    .blog-header h1 {
+        font-size: 28px;
+    }
+
+    .blog-filter {
+        flex-direction: column;
+    }
+
+    .blog-filter input,
+    .blog-filter select,
+    .blog-filter button {
+        width: 100%;
+    }
+
+    .blog-actions {
+        align-items: flex-start;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="blog-container">
+
+    <!-- HEADER -->
+
+    <div class="blog-header">
+
+        <h1>
+            Prikistra <span>Community</span>
+        </h1>
+
+        <p>
+            Share knowledge, learn from others and grow together.
+        </p>
+
+    </div>
+
+
+    <!-- BLOG ACTIONS -->
+
+    <div class="blog-actions">
+
+        <h2>Latest Articles</h2>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'blogs:create_blog' %}">
+                + Write an Article
+            </a>
+
+            <a href="{% url 'blogs:my_blogs' %}">
+                My Articles
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">
+                Login to Write
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- SEARCH AND FILTER -->
+
+    <form method="GET" class="blog-filter">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search articles..."
+            value="{{ query }}"
+        >
+
+        <select name="category">
+
+            <option value="">All Categories</option>
+
+            {% for item in categories %}
+
+                <option
+                    value="{{ item }}"
+                    {% if selected_category == item %}selected{% endif %}
+                >
+                    {{ item }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+
+    <!-- BLOG GRID -->
+
+    <div class="blog-grid">
+
+        {% for post in posts %}
+
+            <article class="blog-card">
+
+                <span class="blog-category">
+                    {{ post.category|default:"General" }}
+                </span>
+
+                <h2>
+                    {{ post.title }}
+                </h2>
+
+                <p>
+
+                    {% if post.excerpt %}
+
+                        {{ post.excerpt|truncatewords:25 }}
+
+                    {% else %}
+
+                        {{ post.content|truncatewords:25 }}
+
+                    {% endif %}
+
+                </p>
+
+                <div class="blog-meta">
+
+                    By {{ post.author.username }}
+
+                    · {{ post.created_at|date:"d M Y" }}
+
+                    · {{ post.likes.count }} likes
+
+                </div>
+
+                <a
+                    href="{% url 'blogs:blog_detail' post.slug %}"
+                    class="read-link"
+                >
+                    Read Article →
+                </a>
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-state">
+
+                <h2>No articles found</h2>
+
+                <p>
+                    Be the first to publish an article!
+                </p>
+
+                {% if user.is_authenticated %}
+
+                    <a
+                        href="{% url 'blogs:create_blog' %}"
+                        class="read-link"
+                    >
+                        Write the First Article →
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

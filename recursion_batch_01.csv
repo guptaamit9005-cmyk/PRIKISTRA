@@ -1,0 +1,11 @@
+﻿category,title,difficulty,platform,external_url,order
+Recursion,Fibonacci Number,Easy,LeetCode,https://leetcode.com/problems/fibonacci-number/,1
+Recursion,"Pow(x, n)",Medium,LeetCode,https://leetcode.com/problems/powx-n/,2
+Recursion,Subsets,Medium,LeetCode,https://leetcode.com/problems/subsets/,3
+Recursion,Permutations,Medium,LeetCode,https://leetcode.com/problems/permutations/,4
+Recursion,Combination Sum,Medium,LeetCode,https://leetcode.com/problems/combination-sum/,5
+Recursion,Combination Sum II,Medium,LeetCode,https://leetcode.com/problems/combination-sum-ii/,6
+Recursion,Letter Combinations of a Phone Number,Medium,LeetCode,https://leetcode.com/problems/letter-combinations-of-a-phone-number/,7
+Recursion,Generate Parentheses,Medium,LeetCode,https://leetcode.com/problems/generate-parentheses/,8
+Recursion,N-Queens,Hard,LeetCode,https://leetcode.com/problems/n-queens/,9
+Recursion,Subsets II,Medium,LeetCode,https://leetcode.com/problems/subsets-ii/,10

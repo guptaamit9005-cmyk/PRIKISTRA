@@ -1,0 +1,76 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Login | Prikistra{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h1>Welcome Back!</h1>
+        <p>Login to continue your learning journey.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <label>{{ field.label }}</label>
+                {{ field }}
+            {% endfor %}
+
+            {% if form.errors %}
+                <p class="error">Invalid username or password.</p>
+            {% endif %}
+
+            <button type="submit" class="auth-btn">Login</button>
+        </form>
+
+        <p class="auth-bottom">
+            Don't have an account?
+            <a href="{% url 'register' %}">Register</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.auth-wrapper {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 15px;
+}
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 35px;
+    background: #11111a;
+    border: 1px solid #292938;
+    border-radius: 15px;
+}
+.auth-card h1 { margin-bottom: 8px; }
+.auth-card > p { color: #a1a1aa; margin-bottom: 25px; }
+.auth-card label { display: block; margin: 15px 0 7px; }
+.auth-card input {
+    width: 100%;
+    padding: 12px;
+    background: #08080d;
+    color: white;
+    border: 1px solid #343044;
+    border-radius: 7px;
+}
+.auth-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    border-radius: 7px;
+}
+.auth-bottom { margin-top: 20px !important; font-size: 14px; }
+.auth-bottom a { color: #a78bfa; }
+.error { color: #fb7185; }
+</style>
+{% endblock %}

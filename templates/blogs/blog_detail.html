@@ -1,0 +1,232 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} | Prikistra{% endblock %}
+
+{% block extra_css %}
+<style>
+.article-container {
+    max-width: 850px;
+    margin: auto;
+    padding: 45px 20px;
+    color: white;
+}
+
+.article-box,
+.comments-box {
+    background: #14141e;
+    border: 1px solid #292938;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.article-category {
+    color: #c4b5fd;
+    font-size: 13px;
+}
+
+.article-box h1 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.article-meta {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.article-content {
+    color: #ddd;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.article-button {
+    padding: 10px 17px;
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.comment-form textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 13px;
+    background: #0c0c14;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 8px;
+    resize: vertical;
+}
+
+.comment-form button {
+    margin-top: 12px;
+}
+
+.comment-item {
+    border-top: 1px solid #30303b;
+    padding: 17px 0;
+}
+
+.comment-item p {
+    color: #ccc;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.comment-meta {
+    color: #a78bfa;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.article-back {
+    display: inline-block;
+    color: #c4b5fd;
+    margin-bottom: 20px;
+    text-decoration: none;
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="article-container">
+
+    <a href="{% url 'blog_list' %}" class="article-back">
+        ← Back to Community
+    </a>
+
+    <div class="article-box">
+
+        <span class="article-category">
+            {{ post.category }}
+        </span>
+
+        <h1>{{ post.title }}</h1>
+
+        <div class="article-meta">
+            By {{ post.author.username }}
+            · {{ post.created_at|date:"d M Y" }}
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <div class="article-content">{{ post.content }}</div>
+
+        <hr style="border-color:#30303b; margin:25px 0;">
+
+        <div style="display:flex; gap:15px; align-items:center; flex-wrap:wrap;">
+
+            <span>{{ like_count }} Likes</span>
+
+            {% if user.is_authenticated %}
+
+                <form
+                    method="POST"
+                    action="{% url 'toggle_blog_like' post.slug %}"
+                >
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="article-button">
+                        {% if is_liked %}
+                            Unlike ♥
+                        {% else %}
+                            Like ♡
+                        {% endif %}
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" style="color:#c4b5fd;">
+                    Login to Like
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- COMMENTS -->
+
+    <div class="comments-box">
+
+        <h2>Comments ({{ comments.count }})</h2>
+
+        <br>
+
+        {% if user.is_authenticated %}
+
+            <form
+                method="POST"
+                action="{% url 'add_comment' post.slug %}"
+                class="comment-form"
+            >
+
+                {% csrf_token %}
+
+                <textarea
+                    name="content"
+                    maxlength="1000"
+                    placeholder="Write your comment..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="article-button">
+                    Post Comment
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <p>
+                <a href="{% url 'login' %}" style="color:#c4b5fd;">
+                    Login
+                </a>
+                to join the discussion.
+            </p>
+
+        {% endif %}
+
+        <br>
+
+        {% for comment in comments %}
+
+            <div class="comment-item">
+
+                <div class="comment-meta">
+                    {{ comment.author.username }}
+                    · {{ comment.created_at|date:"d M Y, H:i" }}
+                </div>
+
+                <p>{{ comment.content }}</p>
+
+            </div>
+
+        {% empty %}
+
+            <p>No comments yet. Start the conversation!</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

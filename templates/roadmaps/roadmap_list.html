@@ -1,0 +1,219 @@
+
+{% extends "base.html" %}
+
+{% block title %}Career Roadmaps | Prikistra{% endblock %}
+
+{% block extra_css %}
+<style>
+.roadmap-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 50px 20px;
+    color: #fff;
+}
+
+.roadmap-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.roadmap-header h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.roadmap-header span {
+    color: #a78bfa;
+}
+
+.roadmap-header p {
+    color: #aaa;
+}
+
+.filter-form {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.filter-form input,
+.filter-form select {
+    padding: 13px;
+    border: 1px solid #333;
+    border-radius: 9px;
+    background: #15151f;
+    color: white;
+    min-width: 200px;
+}
+
+.filter-form button {
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.roadmap-card {
+    background: #13131d;
+    border: 1px solid #292938;
+    padding: 25px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.roadmap-card:hover {
+    transform: translateY(-5px);
+    border-color: #8b5cf6;
+}
+
+.roadmap-card h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.roadmap-card p {
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.roadmap-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+}
+
+.roadmap-meta span {
+    background: #252139;
+    color: #c4b5fd;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.roadmap-btn {
+    display: inline-block;
+    background: #8b5cf6;
+    color: white;
+    padding: 11px 18px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.empty-state {
+    text-align: center;
+    color: #aaa;
+    padding: 40px;
+}
+
+@media(max-width: 600px) {
+    .roadmap-header h1 {
+        font-size: 29px;
+    }
+
+    .filter-form {
+        flex-direction: column;
+    }
+
+    .filter-form input,
+    .filter-form select,
+    .filter-form button {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="roadmap-container">
+
+    <div class="roadmap-header">
+        <h1>Career <span>Roadmaps</span></h1>
+        <p>Choose your career path and start learning step by step.</p>
+    </div>
+
+    <form method="GET" class="filter-form">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search roadmaps..."
+            value="{{ search }}"
+        >
+
+        <select name="level">
+            <option value="">All Levels</option>
+
+            <option value="Beginner"
+                {% if selected_level == "Beginner" %}selected{% endif %}>
+                Beginner
+            </option>
+
+            <option value="Intermediate"
+                {% if selected_level == "Intermediate" %}selected{% endif %}>
+                Intermediate
+            </option>
+
+            <option value="Advanced"
+                {% if selected_level == "Advanced" %}selected{% endif %}>
+                Advanced
+            </option>
+        </select>
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <div class="roadmap-grid">
+
+        {% for roadmap in roadmaps %}
+
+            <div class="roadmap-card">
+
+                <h2>{{ roadmap.title }}</h2>
+
+                <p>{{ roadmap.description|truncatewords:25 }}</p>
+
+                <div class="roadmap-meta">
+                    <span>{{ roadmap.level }}</span>
+                    <span>{{ roadmap.duration|default:"Self paced" }}</span>
+                </div>
+
+                {% if roadmap.target_role %}
+                    <p>Target: {{ roadmap.target_role }}</p>
+                {% endif %}
+
+                <a
+                    href="{% url 'roadmap_detail' roadmap.slug %}"
+                    class="roadmap-btn"
+                >
+                    Explore Roadmap →
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <h2>No roadmaps found</h2>
+                <p>Try another search or check back later.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

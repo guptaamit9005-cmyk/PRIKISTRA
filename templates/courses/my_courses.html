@@ -1,0 +1,143 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Courses | Prikistra{% endblock %}
+
+{% block extra_css %}
+<style>
+.my-courses {
+    max-width: 1050px;
+    margin: auto;
+    padding: 45px 20px;
+    color: white;
+}
+
+.my-courses h1 {
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.course-progress-card {
+    background: #14141e;
+    border: 1px solid #2d2d3b;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+}
+
+.course-progress-card h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 10px;
+    background: #292938;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 16px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #8b5cf6;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #aaa;
+}
+
+.continue-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: #c4b5fd;
+    text-decoration: none;
+}
+
+.empty-state {
+    background: #14141e;
+    border-radius: 12px;
+    padding: 30px;
+    color: #aaa;
+}
+
+.empty-state a {
+    color: #c4b5fd;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="my-courses">
+
+    <h1>My Courses</h1>
+
+    <p class="subtitle">
+        Continue learning and track your progress.
+    </p>
+
+    {% for item in course_progress %}
+
+        <div class="course-progress-card">
+
+            <h2>{{ item.course.title }}</h2>
+
+            <p>{{ item.course.level }}</p>
+
+            <div class="progress-track">
+
+                <div
+                    class="progress-fill"
+                    style="width: {{ item.percentage }}%;"
+                ></div>
+
+            </div>
+
+            <div class="progress-info">
+
+                <span>
+                    {{ item.completed_lessons }} /
+                    {{ item.total_lessons }} Lessons Completed
+                </span>
+
+                <strong>{{ item.percentage }}%</strong>
+
+            </div>
+
+            <a
+                href="{% url 'course_detail' item.course.slug %}"
+                class="continue-link"
+            >
+                Continue Learning →
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-state">
+
+            <h3>You haven't enrolled in any courses.</h3>
+
+            <p>Explore available courses and start learning.</p>
+
+            <a href="{% url 'course_list' %}">
+                Browse Courses →
+            </a>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

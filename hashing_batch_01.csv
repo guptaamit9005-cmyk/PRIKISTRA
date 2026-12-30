@@ -1,0 +1,9 @@
+﻿category,title,difficulty,platform,external_url,order
+Hashing,Valid Anagram,Easy,LeetCode,https://leetcode.com/problems/valid-anagram/,1
+Hashing,Group Anagrams,Medium,LeetCode,https://leetcode.com/problems/group-anagrams/,2
+Hashing,Top K Frequent Elements,Medium,LeetCode,https://leetcode.com/problems/top-k-frequent-elements/,3
+Hashing,Longest Consecutive Sequence,Medium,LeetCode,https://leetcode.com/problems/longest-consecutive-sequence/,4
+Hashing,Subarray Sum Equals K,Medium,LeetCode,https://leetcode.com/problems/subarray-sum-equals-k/,5
+Hashing,Isomorphic Strings,Easy,LeetCode,https://leetcode.com/problems/isomorphic-strings/,6
+Hashing,Word Pattern,Easy,LeetCode,https://leetcode.com/problems/word-pattern/,7
+Hashing,First Unique Character in a String,Easy,LeetCode,https://leetcode.com/problems/first-unique-character-in-a-string/,8

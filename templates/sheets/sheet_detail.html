@@ -1,0 +1,1021 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ sheet.title }} | Prikistra{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --page: #080808;
+    --surface: #111111;
+    --surface-2: #171717;
+    --border: #292929;
+    --text: #f3f4f6;
+    --muted: #929292;
+    --purple: #9875f5;
+}
+
+.detail-page {
+    min-height: 100vh;
+    background: var(--page);
+    color: var(--text);
+    padding: 28px 0 60px;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.detail-container {
+    width: 92%;
+    max-width: 1350px;
+    margin: auto;
+}
+
+/* Breadcrumb */
+
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.breadcrumb a {
+    color: #aaa;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    color: var(--purple);
+}
+
+/* Hero */
+
+.hero {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 15px 0;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* Filters */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.filters input,
+.filters select {
+    background: #090909;
+    border: 1px solid #303030;
+    color: white;
+    padding: 13px 15px;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 220px;
+}
+
+.filters select {
+    min-width: 145px;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: var(--purple);
+}
+
+.filters input::placeholder {
+    color: #777;
+}
+
+/* Main sheet */
+
+.sheet {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.detail-page summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.detail-page summary::-webkit-details-marker {
+    display: none;
+}
+
+.sheet-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 23px;
+}
+
+.sheet-row h2 {
+    flex: 1;
+    font-size: 18px;
+    margin: 0;
+}
+
+.bar {
+    width: 230px;
+    height: 6px;
+    background: #303030;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #8b5cf6, #6366f1);
+    border-radius: 20px;
+}
+
+.count {
+    min-width: 60px;
+    color: #bbb;
+    font-size: 12px;
+    text-align: right;
+}
+
+.chevron {
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid #aaa;
+    border-bottom: 1.5px solid #aaa;
+    transform: rotate(-45deg);
+    transition: .2s;
+}
+
+.sheet[open] > summary .chevron,
+.topic[open] > summary .chevron {
+    transform: rotate(45deg);
+}
+
+/* Topics */
+
+.topics {
+    padding: 5px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.topic {
+    background: #141414;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.topic[open] {
+    border-color: #49366f;
+}
+
+.topic-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 19px;
+}
+
+.topic-row h2 {
+    flex: 1;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.topic-row:hover {
+    background: #1b1b1b;
+}
+
+/* Question table */
+
+.table-wrapper {
+    overflow-x: auto;
+    padding: 0 12px 12px;
+}
+
+.question-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+.question-table th {
+    background: #1a1a1a;
+    color: #aaa;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    padding: 14px 10px;
+    border-top: 1px solid #303030;
+    border-bottom: 1px solid #303030;
+    white-space: nowrap;
+}
+
+.question-table th:first-child {
+    border-left: 1px solid #303030;
+    border-radius: 9px 0 0 0;
+}
+
+.question-table th:last-child {
+    border-right: 1px solid #303030;
+    border-radius: 0 9px 0 0;
+}
+
+.question-table td {
+    padding: 13px 10px;
+    text-align: center;
+    border-bottom: 1px solid #292929;
+    color: #aaa;
+}
+
+.question-table td:first-child {
+    border-left: 1px solid #292929;
+}
+
+.question-table td:last-child {
+    border-right: 1px solid #292929;
+}
+
+.question-table tbody tr:hover {
+    background: #1c1c1c;
+}
+
+.question-table .title-cell {
+    text-align: left;
+    min-width: 250px;
+    color: #eee;
+    font-weight: 600;
+}
+
+/* Solved button */
+
+.check-form {
+    margin: 0;
+}
+
+.check {
+    width: 21px;
+    height: 21px;
+    border: 1px solid #555;
+    border-radius: 5px;
+    background: #101010;
+    color: transparent;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.question[data-status="solved"] .check {
+    background: #16803b;
+    border-color: #16803b;
+    color: white;
+}
+
+/* Difficulty */
+
+.difficulty {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.easy {
+    color: #4ade80 !important;
+}
+
+.medium {
+    color: #facc15 !important;
+}
+
+.hard {
+    color: #fb7185 !important;
+}
+
+/* Resource links */
+
+.resource-link {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 12px;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.youtube-link {
+    color: #ff6666;
+    background: rgba(255,45,45,.08);
+    border: 1px solid rgba(255,45,45,.22);
+}
+
+.youtube-link:hover {
+    color: white;
+    background: #dc2626;
+    border-color: #dc2626;
+}
+
+.practice-link {
+    color: #c4b5fd;
+    background: #211a35;
+    border: 1px solid #49376e;
+}
+
+.practice-link:hover {
+    background: #7045c8;
+    color: white;
+}
+
+.resource-empty {
+    color: #555;
+}
+
+/* Notes and bookmarks */
+
+.action-btn {
+    border: none;
+    background: transparent;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px;
+}
+
+.action-btn:hover {
+    color: var(--purple);
+}
+
+.action-btn.bookmarked {
+    color: #fbbf24;
+}
+
+.action-btn.has-note {
+    color: #a78bfa;
+}
+
+/* Notes modal */
+
+.note-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.note-modal.show {
+    display: flex;
+}
+
+.note-box {
+    width: 100%;
+    max-width: 450px;
+    padding: 24px;
+    background: #171717;
+    border: 1px solid #39304c;
+    border-radius: 14px;
+}
+
+.note-box h3 {
+    margin: 0 0 15px;
+    color: white;
+}
+
+.note-box textarea {
+    width: 100%;
+    min-height: 130px;
+    resize: vertical;
+    padding: 13px;
+    background: #090909;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.note-box textarea:focus {
+    border-color: var(--purple);
+}
+
+.note-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.note-actions button {
+    padding: 10px 16px;
+    border: 1px solid #393939;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #222;
+    color: white;
+}
+
+.note-actions .save-note {
+    background: #7046c8;
+    border-color: #7046c8;
+}
+
+/* Empty state */
+
+.message {
+    text-align: center;
+    color: #888;
+    padding: 25px;
+    font-size: 13px;
+}
+
+.topic[hidden],
+.question[hidden] {
+    display: none;
+}
+
+/* Responsive */
+
+@media(max-width: 700px) {
+    .detail-container {
+        width: 95%;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .sheet-row {
+        padding: 16px 12px;
+        gap: 9px;
+    }
+
+    .sheet-row h2 {
+        font-size: 14px;
+    }
+
+    .bar {
+        width: 55px;
+    }
+
+    .topics {
+        padding: 5px 8px 12px;
+    }
+
+    .topic-row {
+        padding: 15px 12px;
+        gap: 9px;
+    }
+
+    .topic-row h2 {
+        font-size: 13px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="detail-page">
+<div class="detail-container">
+
+    <!-- BREADCRUMB -->
+    <nav class="breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="{% url 'sheet_list' %}">DSA Sheets</a>
+        <span>/</span>
+        <span>{{ sheet.title }}</span>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <span class="eyebrow">YOUR LEARNING WORKSPACE</span>
+
+        <h1>DSA <span>Practice Problems</span></h1>
+
+        <p>
+            {{ sheet.description|default:"Learn, practice and track your Data Structures and Algorithms journey." }}
+        </p>
+    </header>
+
+    <!-- FILTERS -->
+    <div class="filters">
+
+        <input
+            type="search"
+            id="questionSearch"
+            placeholder="Search questions or topics..."
+        >
+
+        <select id="difficultyFilter">
+            <option value="all">All difficulties</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+        </select>
+
+        <select id="statusFilter">
+            <option value="all">All questions</option>
+            <option value="solved">Solved</option>
+            <option value="unsolved">Unsolved</option>
+            <option value="bookmarked">Bookmarked</option>
+        </select>
+
+    </div>
+
+    {% regroup question_data by question.category as question_groups %}
+
+    <!-- MAIN SHEET -->
+    <details class="sheet" id="sheetBox" open>
+
+        <summary class="sheet-row">
+
+            <h2>{{ sheet.title }}</h2>
+
+            <span class="bar">
+                <i style="width:{{ progress_percent }}%"></i>
+            </span>
+
+            <span class="count">
+                {{ solved_count }} / {{ total_questions }}
+            </span>
+
+            <span class="chevron"></span>
+
+        </summary>
+
+        <div class="topics">
+
+            {% for group in question_groups %}
+
+            <details
+                class="topic"
+                data-key="{{ group.grouper.id|default:'other' }}"
+                data-name="{{ group.grouper.name|default:'Other Questions'|lower }}"
+            >
+
+                <summary class="topic-row">
+
+                    <h2>
+                        {{ group.grouper.name|default:"Other Questions" }}
+                    </h2>
+
+                    <span class="bar">
+                        <i></i>
+                    </span>
+
+                    <span class="count">
+                        0 / {{ group.list|length }}
+                    </span>
+
+                    <span class="chevron"></span>
+
+                </summary>
+
+                <div class="table-wrapper">
+
+                    <table class="question-table">
+
+                        <thead>
+                            <tr>
+                                <th>Done</th>
+                                <th style="text-align:left">Topic / Question</th>
+                                <th>Difficulty</th>
+                                <th>YouTube</th>
+                                <th>Practice</th>
+                                <th>Notes</th>
+                                <th>Bookmark</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in group.list %}
+
+                            <tr
+                                class="question"
+                                data-id="{{ item.question.id }}"
+                                data-title="{{ item.question.title|lower }}"
+                                data-difficulty="{{ item.question.difficulty|lower }}"
+                                data-status="{% if item.is_solved %}solved{% else %}unsolved{% endif %}"
+                            >
+
+                                <!-- SOLVED -->
+                                <td>
+                                    <form
+                                        method="POST"
+                                        class="check-form"
+                                        action="{% url 'toggle_question_progress' item.question.id %}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="check"
+                                            title="Mark solved or unsolved"
+                                        >
+                                            {% if item.is_solved %}✓{% endif %}
+                                        </button>
+                                    </form>
+                                </td>
+
+                                <!-- QUESTION -->
+                                <td class="title-cell">
+                                    {{ item.question.title }}
+                                </td>
+
+                                <!-- DIFFICULTY -->
+                                <td class="difficulty {{ item.question.difficulty|lower }}">
+                                    {{ item.question.difficulty }}
+                                </td>
+
+                                <!-- YOUTUBE -->
+                                <td>
+                                    <a
+                                        class="resource-link youtube-link"
+                                        href="https://www.youtube.com/results?search_query={{ item.question.title|urlencode }}+DSA+tutorial"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        title="Find YouTube tutorials"
+                                    >
+                                        ▶ Watch
+                                    </a>
+                                </td>
+
+                                <!-- PRACTICE -->
+                                <td>
+                                    {% if item.question.external_url %}
+                                        <a
+                                            class="resource-link practice-link"
+                                            href="{{ item.question.external_url }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            Solve ↗
+                                        </a>
+                                    {% else %}
+                                        <span class="resource-empty">-</span>
+                                    {% endif %}
+                                </td>
+
+                                <!-- NOTES -->
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="action-btn note-button"
+                                        data-id="{{ item.question.id }}"
+                                        title="Add or view notes"
+                                    >▤</button>
+                                </td>
+
+                                <!-- BOOKMARK -->
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="action-btn bookmark-button"
+                                        data-id="{{ item.question.id }}"
+                                        title="Bookmark question"
+                                    >♧</button>
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </details>
+
+            {% empty %}
+
+            <p class="message">
+                No questions have been added to this sheet yet.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </details>
+
+    <p class="message" id="noResults" hidden>
+        No matching questions found.
+    </p>
+
+</div>
+</div>
+
+
+<!-- NOTES MODAL -->
+
+<div class="note-modal" id="noteModal">
+
+    <div class="note-box">
+
+        <h3>My Question Notes</h3>
+
+        <textarea
+            id="questionNote"
+            placeholder="Write your notes, approach, hints or important concepts here..."
+        ></textarea>
+
+        <div class="note-actions">
+
+            <button type="button" id="closeNote">
+                Cancel
+            </button>
+
+            <button type="button" id="saveNote" class="save-note">
+                Save Notes
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const search = document.getElementById("questionSearch");
+    const difficulty = document.getElementById("difficultyFilter");
+    const status = document.getElementById("statusFilter");
+
+    const sheetBox = document.getElementById("sheetBox");
+    const noResults = document.getElementById("noResults");
+
+    const topics = document.querySelectorAll(".topic");
+
+    const storagePrefix = "prikistra:" + location.pathname + ":";
+
+    const noteModal = document.getElementById("noteModal");
+    const noteInput = document.getElementById("questionNote");
+
+    let currentNoteId = null;
+
+    function storageKey(type, id) {
+        return storagePrefix + type + ":" + id;
+    }
+
+    function getNote(id) {
+        return localStorage.getItem(storageKey("note", id)) || "";
+    }
+
+    function isBookmarked(id) {
+        return localStorage.getItem(storageKey("bookmark", id)) === "true";
+    }
+
+    // UPDATE BUTTON APPEARANCE
+
+    function updateActions() {
+
+        document.querySelectorAll(".question").forEach(function (row) {
+
+            const id = row.dataset.id;
+
+            const bookmark = row.querySelector(".bookmark-button");
+            const note = row.querySelector(".note-button");
+
+            if (isBookmarked(id)) {
+                bookmark.classList.add("bookmarked");
+                bookmark.textContent = "★";
+            } else {
+                bookmark.classList.remove("bookmarked");
+                bookmark.textContent = "♧";
+            }
+
+            if (getNote(id).trim()) {
+                note.classList.add("has-note");
+            } else {
+                note.classList.remove("has-note");
+            }
+
+        });
+
+    }
+
+    updateActions();
+
+    // TOPIC PROGRESS
+
+    topics.forEach(function (topic) {
+
+        const rows = topic.querySelectorAll(".question");
+
+        const solved = topic.querySelectorAll(
+            '.question[data-status="solved"]'
+        ).length;
+
+        topic.querySelector(".count").textContent =
+            solved + " / " + rows.length;
+
+        topic.querySelector(".bar i").style.width =
+            rows.length ? (solved / rows.length * 100) + "%" : "0%";
+
+    });
+
+    // BOOKMARK
+
+    document.querySelectorAll(".bookmark-button").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const id = this.dataset.id;
+            const key = storageKey("bookmark", id);
+
+            localStorage.setItem(
+                key,
+                isBookmarked(id) ? "false" : "true"
+            );
+
+            updateActions();
+            filterQuestions();
+
+        });
+
+    });
+
+    // OPEN NOTES
+
+    document.querySelectorAll(".note-button").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            currentNoteId = this.dataset.id;
+            noteInput.value = getNote(currentNoteId);
+
+            noteModal.classList.add("show");
+            noteInput.focus();
+
+        });
+
+    });
+
+    // SAVE NOTES
+
+    document.getElementById("saveNote").addEventListener("click", function () {
+
+        if (!currentNoteId) return;
+
+        localStorage.setItem(
+            storageKey("note", currentNoteId),
+            noteInput.value
+        );
+
+        updateActions();
+        noteModal.classList.remove("show");
+
+    });
+
+    // CLOSE NOTES
+
+    document.getElementById("closeNote").addEventListener("click", function () {
+        noteModal.classList.remove("show");
+    });
+
+    noteModal.addEventListener("click", function (event) {
+        if (event.target === noteModal) {
+            noteModal.classList.remove("show");
+        }
+    });
+
+    // SEARCH AND FILTERS
+
+    function filterQuestions() {
+
+        const text = search.value.toLowerCase().trim();
+
+        let total = 0;
+
+        topics.forEach(function (topic) {
+
+            let visible = 0;
+
+            const topicMatch = topic.dataset.name.includes(text);
+
+            topic.querySelectorAll(".question").forEach(function (row) {
+
+                const id = row.dataset.id;
+
+                const matchesText =
+                    topicMatch || row.dataset.title.includes(text);
+
+                const matchesDifficulty =
+                    difficulty.value === "all" ||
+                    row.dataset.difficulty === difficulty.value;
+
+                let matchesStatus = true;
+
+                if (status.value === "solved") {
+                    matchesStatus = row.dataset.status === "solved";
+                }
+
+                if (status.value === "unsolved") {
+                    matchesStatus = row.dataset.status === "unsolved";
+                }
+
+                if (status.value === "bookmarked") {
+                    matchesStatus = isBookmarked(id);
+                }
+
+                const show =
+                    matchesText &&
+                    matchesDifficulty &&
+                    matchesStatus;
+
+                row.hidden = !show;
+
+                if (show) visible++;
+
+            });
+
+            topic.hidden = visible === 0;
+
+            if (
+                text ||
+                difficulty.value !== "all" ||
+                status.value !== "all"
+            ) {
+                topic.open = visible > 0;
+            }
+
+            total += visible;
+
+        });
+
+        if (
+            text ||
+            difficulty.value !== "all" ||
+            status.value !== "all"
+        ) {
+            sheetBox.open = true;
+        }
+
+        noResults.hidden = total !== 0;
+
+    }
+
+    search.addEventListener("input", filterQuestions);
+    difficulty.addEventListener("change", filterQuestions);
+    status.addEventListener("change", filterQuestions);
+
+});
+</script>
+
+{% endblock %}

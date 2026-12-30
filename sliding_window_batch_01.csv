@@ -1,0 +1,11 @@
+﻿category,title,difficulty,platform,external_url,order
+Sliding Window / 2 Pointer,Maximum Average Subarray I,Easy,LeetCode,https://leetcode.com/problems/maximum-average-subarray-i/,1
+Sliding Window / 2 Pointer,Minimum Size Subarray Sum,Medium,LeetCode,https://leetcode.com/problems/minimum-size-subarray-sum/,2
+Sliding Window / 2 Pointer,Permutation in String,Medium,LeetCode,https://leetcode.com/problems/permutation-in-string/,3
+Sliding Window / 2 Pointer,Longest Repeating Character Replacement,Medium,LeetCode,https://leetcode.com/problems/longest-repeating-character-replacement/,4
+Sliding Window / 2 Pointer,Fruit Into Baskets,Medium,LeetCode,https://leetcode.com/problems/fruit-into-baskets/,5
+Sliding Window / 2 Pointer,Max Consecutive Ones III,Medium,LeetCode,https://leetcode.com/problems/max-consecutive-ones-iii/,6
+Sliding Window / 2 Pointer,Subarray Product Less Than K,Medium,LeetCode,https://leetcode.com/problems/subarray-product-less-than-k/,7
+Sliding Window / 2 Pointer,Minimum Window Substring,Hard,LeetCode,https://leetcode.com/problems/minimum-window-substring/,8
+Sliding Window / 2 Pointer,Longest Subarray of 1s After Deleting One Element,Medium,LeetCode,https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/,9
+Sliding Window / 2 Pointer,Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold,Medium,LeetCode,https://leetcode.com/problems/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/,10

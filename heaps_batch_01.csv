@@ -1,0 +1,11 @@
+﻿category,title,difficulty,platform,external_url,order
+Heaps,Kth Largest Element in an Array,Medium,LeetCode,https://leetcode.com/problems/kth-largest-element-in-an-array/,1
+Heaps,Kth Smallest Element in a Sorted Matrix,Medium,LeetCode,https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/,2
+Heaps,Top K Frequent Elements,Medium,LeetCode,https://leetcode.com/problems/top-k-frequent-elements/,3
+Heaps,Find Median from Data Stream,Hard,LeetCode,https://leetcode.com/problems/find-median-from-data-stream/,4
+Heaps,Merge k Sorted Lists,Hard,LeetCode,https://leetcode.com/problems/merge-k-sorted-lists/,5
+Heaps,Last Stone Weight,Easy,LeetCode,https://leetcode.com/problems/last-stone-weight/,6
+Heaps,Reorganize String,Medium,LeetCode,https://leetcode.com/problems/reorganize-string/,7
+Heaps,Task Scheduler,Medium,LeetCode,https://leetcode.com/problems/task-scheduler/,8
+Heaps,Smallest Range Covering Elements from K Lists,Hard,LeetCode,https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/,9
+Heaps,IPO,Hard,LeetCode,https://leetcode.com/problems/ipo/,10

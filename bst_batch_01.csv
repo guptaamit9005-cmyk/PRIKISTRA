@@ -1,0 +1,13 @@
+﻿category,title,difficulty,platform,external_url,order
+Binary Search Trees,Search in a Binary Search Tree,Easy,LeetCode,https://leetcode.com/problems/search-in-a-binary-search-tree/,3
+Binary Search Trees,Insert into a Binary Search Tree,Medium,LeetCode,https://leetcode.com/problems/insert-into-a-binary-search-tree/,4
+Binary Search Trees,Delete Node in a BST,Medium,LeetCode,https://leetcode.com/problems/delete-node-in-a-bst/,5
+Binary Search Trees,Validate Binary Search Tree,Medium,LeetCode,https://leetcode.com/problems/validate-binary-search-tree/,6
+Binary Search Trees,Minimum Absolute Difference in BST,Easy,LeetCode,https://leetcode.com/problems/minimum-absolute-difference-in-bst/,7
+Binary Search Trees,Kth Smallest Element in a BST,Medium,LeetCode,https://leetcode.com/problems/kth-smallest-element-in-a-bst/,8
+Binary Search Trees,Lowest Common Ancestor of a Binary Search Tree,Medium,LeetCode,https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/,9
+Binary Search Trees,Convert Sorted Array to Binary Search Tree,Easy,LeetCode,https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/,10
+Binary Search Trees,Two Sum IV - Input is a BST,Easy,LeetCode,https://leetcode.com/problems/two-sum-iv-input-is-a-bst/,11
+Binary Search Trees,Binary Search Tree Iterator,Medium,LeetCode,https://leetcode.com/problems/binary-search-tree-iterator/,12
+Binary Search Trees,Recover Binary Search Tree,Medium,LeetCode,https://leetcode.com/problems/recover-binary-search-tree/,13
+Binary Search Trees,Balance a Binary Search Tree,Medium,LeetCode,https://leetcode.com/problems/balance-a-binary-search-tree/,14

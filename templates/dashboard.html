@@ -1,0 +1,1170 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Prikistra{% endblock %}
+
+{% block extra_css %}
+<style>
+body:has(.prikistra-dashboard) {
+    background: #161617 !important;
+    color: #ededee !important;
+}
+
+body:has(.prikistra-dashboard) main {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.prikistra-dashboard,
+.prikistra-dashboard * {
+    box-sizing: border-box;
+}
+
+.prikistra-dashboard {
+    --card: #1f1f21;
+    --line: #2d2d30;
+    --muted: #9b9ba1;
+    --accent: #8b5cf6;
+
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    min-height: calc(100vh - 76px);
+    background: #161617;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 14px;
+}
+
+.prikistra-dashboard a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.prikistra-dashboard :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.prikistra-dashboard h1,
+.prikistra-dashboard h2,
+.prikistra-dashboard h3,
+.prikistra-dashboard p {
+    margin: 0;
+}
+
+/* ==============================
+   SIDEBAR
+============================== */
+
+.dashboard-sidebar {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 16px;
+    border-right: 1px solid var(--line);
+}
+
+.sidebar-brand {
+    font-size: 21px;
+    font-weight: 800;
+    padding: 0 10px 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.sidebar-brand span {
+    color: #a78bfa;
+}
+
+.dashboard-sidebar details {
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+}
+
+.dashboard-sidebar summary {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 0 10px 10px;
+    cursor: pointer;
+}
+
+.sidebar-nav a {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 10px;
+    transition: .2s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background: #27272a;
+    color: #c4b5fd;
+}
+
+.sidebar-icon {
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding-top: 16px;
+}
+
+.sidebar-bottom small {
+    display: block;
+    color: var(--muted);
+}
+
+.profile-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #2d2d30;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+/* ==============================
+   MAIN DASHBOARD
+============================== */
+
+.dashboard-main {
+    min-width: 0;
+}
+
+.dashboard-topbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 28px;
+    border-bottom: 1px solid var(--line);
+}
+
+.dashboard-search {
+    width: min(340px, 100%);
+}
+
+.dashboard-search input {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: inherit;
+}
+
+.dashboard-search input::placeholder {
+    color: var(--muted);
+}
+
+.dashboard-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 370px;
+    gap: 30px;
+    padding: 30px;
+}
+
+.welcome {
+    font-size: 30px;
+    margin-bottom: 30px !important;
+}
+
+.block {
+    margin-bottom: 28px;
+}
+
+.heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    color: #c9c9ce;
+}
+
+.heading h2 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.heading::after {
+    content: "";
+    height: 1px;
+    background: var(--line);
+    flex: 1;
+}
+
+.heading a {
+    order: 1;
+}
+
+.box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: .2s;
+}
+
+.box:hover {
+    border-color: #55505f;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+}
+
+.row span,
+.muted {
+    color: var(--muted);
+}
+
+.bar {
+    height: 5px;
+    background: #303034;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+}
+
+.btn {
+    background: #fff;
+    color: #161617 !important;
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pin {
+    display: inline-block;
+    padding: 11px 18px;
+    border: 1px dashed #44444a;
+    border-radius: 11px;
+}
+
+/* ==============================
+   RESOURCE LIBRARIES
+   BLACK + PURPLE THEME
+============================== */
+
+.resource-library-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.resource-library-card {
+    display: block;
+    padding: 23px;
+
+    background: linear-gradient(
+        145deg,
+        #202024 0%,
+        #1b1b1f 100%
+    );
+
+    border: 1px solid #34343b;
+    border-radius: 17px;
+
+    min-width: 0;
+    color: #f5f5f7;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+.resource-library-card:hover {
+    transform: translateY(-5px);
+    border-color: #8054e9;
+
+    background: linear-gradient(
+        145deg,
+        #26232e 0%,
+        #1d1c22 100%
+    );
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+}
+
+.resource-library-icon {
+    width: 46px;
+    height: 46px;
+
+    display: grid;
+    place-items: center;
+
+    background: #30263f;
+    border: 1px solid #49365f;
+    border-radius: 13px;
+
+    color: #c4a7ff;
+    font-size: 22px;
+
+    margin-bottom: 17px;
+}
+
+.resource-library-card h3 {
+    color: #f5f5f7;
+    font-size: 17px;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.resource-library-card p {
+    color: #b8b8c2;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.resource-library-action {
+    display: inline-block;
+    color: #b69aff;
+    font-weight: 700;
+    margin-top: 19px;
+    font-size: 13px;
+}
+
+.resource-library-card:focus-visible {
+    outline: 2px solid #9b7aff;
+    outline-offset: 3px;
+}
+
+/* ==============================
+   CATALOGUE
+============================== */
+
+.tabs {
+    display: flex;
+    overflow-x: auto;
+}
+
+.tabs button {
+    background: none;
+    border: 0;
+    color: var(--muted);
+    padding: 18px 24px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.tabs button[aria-selected="true"] {
+    background: #29292c;
+    color: #fff;
+    border-radius: 12px 12px 0 0;
+}
+
+.sheet-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 110px 80px 20px;
+    gap: 12px;
+    padding: 17px 20px;
+    border-top: 1px solid var(--line);
+    align-items: center;
+}
+
+.sheet-row:hover {
+    background: #27272a;
+}
+
+.table-head {
+    color: var(--muted);
+    background: #232326;
+}
+
+.panel {
+    min-height: 120px;
+}
+
+.empty-state {
+    padding: 20px !important;
+    color: var(--muted);
+}
+
+/* ==============================
+   RIGHT SIDEBAR
+============================== */
+
+.side .box {
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.side h2 {
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.big {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.side-item {
+    display: block;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+}
+
+.side-item small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media(max-width: 1200px) {
+    .dashboard-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 800px) {
+
+    .prikistra-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .dashboard-content {
+        padding: 18px 14px;
+    }
+
+    .dashboard-topbar {
+        padding: 12px 14px;
+    }
+
+    .sheet-row {
+        grid-template-columns: minmax(0, 1fr) 80px 20px;
+    }
+
+    .sheet-row .solved {
+        display: none;
+    }
+}
+
+@media(max-width: 550px) {
+
+    .resource-library-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        font-size: 24px;
+    }
+
+    .sheet-row {
+        padding: 14px 12px;
+        font-size: 12px;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="prikistra-dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="dashboard-sidebar">
+
+        <div class="sidebar-brand">
+            Priki<span>stra.</span>
+        </div>
+
+
+        <!-- WORKSPACE -->
+
+        <details open>
+            <summary>Your workspace</summary>
+
+            <nav class="sidebar-nav">
+
+                <a href="{% url 'dashboard' %}" class="active">
+                    <span class="sidebar-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="{% url 'sheet_list' %}">
+                    <span class="sidebar-icon">▤</span>
+                    Learning Sheets
+                </a>
+
+                <a href="{% url 'sheet_list' %}?track=DSA">
+                    <span class="sidebar-icon">⌘</span>
+                    DSA Practice
+                </a>
+
+                <a href="{% url 'progress_dashboard' %}">
+                    <span class="sidebar-icon">◫</span>
+                    My Progress
+                </a>
+
+                <!-- UPDATED ROADMAP LINK -->
+
+                <a href="{% url 'roadmap_catalog' %}">
+                    <span class="sidebar-icon">⌁</span>
+                    Roadmaps
+                </a>
+
+                <a href="/blogs/">
+                    <span class="sidebar-icon">▧</span>
+                    Blogs
+                </a>
+
+            </nav>
+        </details>
+
+
+        <!-- RESOURCE LIBRARIES -->
+
+        <details open>
+            <summary>Resource Libraries</summary>
+
+            <nav class="sidebar-nav">
+
+                <a href="{% url 'academic_ghazana' %}">
+                    <span class="sidebar-icon">🎓</span>
+                    Academic Ghazana
+                </a>
+
+                <a href="{% url 'gate_ghazana' %}">
+                    <span class="sidebar-icon">🎯</span>
+                    GATE Ghazana
+                </a>
+
+            </nav>
+        </details>
+
+
+        <!-- DEVELOPER TOOLS -->
+
+        <details open>
+            <summary>Developer tools</summary>
+
+            <nav class="sidebar-nav">
+
+                <a href="/compiler/">
+                    <span class="sidebar-icon">⌨</span>
+                    Online IDE
+                </a>
+
+                <a href="{% url 'profile' %}">
+                    <span class="sidebar-icon">✦</span>
+                    Achievements
+                </a>
+
+                <a href="{% url 'profile' %}">
+                    <span class="sidebar-icon">◎</span>
+                    My Profile
+                </a>
+
+            </nav>
+        </details>
+
+
+        <!-- PROFILE -->
+
+        <a class="sidebar-bottom" href="{% url 'profile' %}">
+
+            <div class="profile-circle">
+                {{ request.user.username|first|upper }}
+            </div>
+
+            <div>
+                <strong>{{ request.user.username }}</strong>
+                <small>Developer Workspace</small>
+            </div>
+
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+
+        <div class="dashboard-topbar">
+
+            <div class="dashboard-search">
+
+                <input
+                    type="search"
+                    id="dashboardSearch"
+                    placeholder="Search your learning sheets..."
+                    aria-label="Search sheets"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-content">
+
+            <!-- CENTER COLUMN -->
+
+            <div>
+
+                <!-- WELCOME -->
+
+                <h1 class="welcome">
+                    <span id="greeting">Welcome back</span>,
+                    {{ request.user.username }}!
+                </h1>
+
+
+                <!-- CONTINUE LEARNING -->
+
+                <section class="block">
+
+                    <div class="heading">
+                        <h2>✓ Continue your learning</h2>
+                    </div>
+
+                    {% if continue_sheet %}
+
+                        <a
+                            class="box row"
+                            href="{% url 'sheet_detail' continue_sheet.slug %}"
+                        >
+
+                            <div>
+                                <strong>{{ continue_sheet.title }}</strong>
+                                <span>Continue practising</span>
+                            </div>
+
+                            <span>→</span>
+
+                        </a>
+
+                    {% else %}
+
+                        <a
+                            class="box row"
+                            href="{% url 'sheet_list' %}"
+                        >
+
+                            <div>
+                                <strong>Start your DSA journey</strong>
+                                <span>Choose a learning sheet</span>
+                            </div>
+
+                            <span>→</span>
+
+                        </a>
+
+                    {% endif %}
+
+                </section>
+
+
+                <!-- PINNED -->
+
+                <section class="block">
+
+                    <div class="heading">
+                        <h2>📌 Pinned</h2>
+                    </div>
+
+                    <a class="pin" href="{% url 'sheet_list' %}">
+                        ＋ Pin a subject
+                    </a>
+
+                </section>
+
+
+                <!-- ROADMAPS -->
+
+                <section class="block">
+
+                    <div class="heading">
+                        <h2>⌁ Roadmaps</h2>
+                    </div>
+
+                    <div class="box row">
+
+                        <div>
+                            <strong>Plan your learning</strong>
+                            <span>Know what to study next.</span>
+                        </div>
+
+                        <!-- UPDATED ROADMAP BUTTON -->
+
+                        <a
+                            class="btn"
+                            href="{% url 'roadmap_catalog' %}"
+                        >
+                            Explore Career Roadmaps →
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RESOURCE LIBRARIES -->
+
+                <section class="block">
+
+                    <div class="heading">
+                        <h2>📚 Explore Resource Libraries</h2>
+                    </div>
+
+                    <div class="resource-library-grid">
+
+
+                        <!-- ACADEMIC GHAZANA -->
+
+                        <a
+                            href="{% url 'academic_ghazana' %}"
+                            class="resource-library-card"
+                        >
+
+                            <div class="resource-library-icon">
+                                🎓
+                            </div>
+
+                            <h3>Academic Ghazana</h3>
+
+                            <p>
+                                Explore semester subjects, notes,
+                                lectures, programming resources,
+                                exam preparation and recommended courses.
+                            </p>
+
+                            <span class="resource-library-action">
+                                Explore Resources →
+                            </span>
+
+                        </a>
+
+
+                        <!-- GATE GHAZANA -->
+
+                        <a
+                            href="{% url 'gate_ghazana' %}"
+                            class="resource-library-card"
+                        >
+
+                            <div class="resource-library-icon">
+                                🎯
+                            </div>
+
+                            <h3>GATE Ghazana</h3>
+
+                            <p>
+                                Prepare for GATE with subject-wise
+                                lectures, PYQs, mock tests,
+                                study materials and recommended courses.
+                            </p>
+
+                            <span class="resource-library-action">
+                                Explore Resources →
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- BROWSE CATALOGUE -->
+
+                <section class="block">
+
+                    <div class="heading">
+
+                        <h2>▤ Browse by catalogue</h2>
+
+                        <a href="{% url 'sheet_list' %}">
+                            View all
+                        </a>
+
+                    </div>
+
+                    <div class="box">
+
+                        <div class="tabs" role="tablist">
+
+                            <button
+                                role="tab"
+                                aria-selected="true"
+                                data-tab="dsa"
+                            >
+                                DSA
+                            </button>
+
+                            <button
+                                role="tab"
+                                aria-selected="false"
+                                data-tab="core"
+                            >
+                                Core CS
+                            </button>
+
+                            <button
+                                role="tab"
+                                aria-selected="false"
+                                data-tab="system"
+                            >
+                                System design
+                            </button>
+
+                        </div>
+
+
+                        <div class="sheet-row table-head">
+
+                            <span>Course</span>
+                            <span>Questions</span>
+                            <span class="solved">Solved</span>
+                            <span></span>
+
+                        </div>
+
+
+                        <!-- DSA -->
+
+                        <div class="panel" id="dsa">
+
+                            {% for sheet in dsa_sheets %}
+
+                                <a
+                                    class="sheet-row searchable-sheet"
+                                    href="{% url 'sheet_detail' sheet.slug %}"
+                                >
+
+                                    <strong>{{ sheet.title }}</strong>
+
+                                    <span>{{ sheet.question_total }}</span>
+
+                                    <span class="solved">
+                                        {{ sheet.solved_total }}
+                                    </span>
+
+                                    <span>→</span>
+
+                                </a>
+
+                            {% empty %}
+
+                                <p class="empty-state">
+                                    No DSA sheets available yet.
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- CORE CS -->
+
+                        <div class="panel" id="core" hidden>
+
+                            {% for sheet in core_sheets %}
+
+                                <a
+                                    class="sheet-row searchable-sheet"
+                                    href="{% url 'sheet_detail' sheet.slug %}"
+                                >
+
+                                    <strong>{{ sheet.title }}</strong>
+
+                                    <span>{{ sheet.question_total }}</span>
+
+                                    <span class="solved">
+                                        {{ sheet.solved_total }}
+                                    </span>
+
+                                    <span>→</span>
+
+                                </a>
+
+                            {% empty %}
+
+                                <p class="empty-state">
+                                    No Core CS sheets available yet.
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- SYSTEM DESIGN -->
+
+                        <div class="panel" id="system" hidden>
+
+                            {% for sheet in system_design_sheets %}
+
+                                <a
+                                    class="sheet-row searchable-sheet"
+                                    href="{% url 'sheet_detail' sheet.slug %}"
+                                >
+
+                                    <strong>{{ sheet.title }}</strong>
+
+                                    <span>{{ sheet.question_total }}</span>
+
+                                    <span class="solved">
+                                        {{ sheet.solved_total }}
+                                    </span>
+
+                                    <span>→</span>
+
+                                </a>
+
+                            {% empty %}
+
+                                <p class="empty-state">
+                                    No System Design sheets available yet.
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- RIGHT SIDEBAR -->
+
+            <div class="side">
+
+                <!-- PROGRESS -->
+
+                <section class="box">
+
+                    <h2>Your progress</h2>
+
+                    <p>
+
+                        <span class="big">
+                            {{ solved_count|default:0 }}
+                        </span>
+
+                        <span class="muted">
+                            / {{ total_questions|default:0 }} questions
+                        </span>
+
+                    </p>
+
+
+                    <div class="bar" style="margin:14px 0">
+
+                        <i
+                            style="width:{% if total_questions %}{% widthratio solved_count total_questions 100 %}{% else %}0{% endif %}%"
+                        ></i>
+
+                    </div>
+
+
+                    <p class="muted" style="margin-bottom:12px">
+
+                        {{ total_sheets|default:0 }} published sheets
+
+                    </p>
+
+
+                    {% for track in track_stats %}
+
+                        <a
+                            class="side-item"
+                            href="{% url 'sheet_list' %}?track={{ track.track }}"
+                        >
+
+                            {% if track.track == "DSA" %}
+
+                                DSA
+
+                            {% elif track.track == "CORE_CS" %}
+
+                                Core CS
+
+                            {% else %}
+
+                                System Design
+
+                            {% endif %}
+
+                            <small>
+                                {{ track.solved_total }}/{{ track.question_total }}
+                                solved, {{ track.sheet_count }} sheets
+                            </small>
+
+                        </a>
+
+                    {% endfor %}
+
+                </section>
+
+
+                <!-- RECENT ACTIVITY -->
+
+                <section class="box">
+
+                    <h2>Recent activity</h2>
+
+                    {% for activity in recent_activity %}
+
+                        <div class="side-item">
+
+                            {{ activity.question.title }}
+
+                            <small>
+                                {{ activity.question.sheet.title }},
+                                solved ✓
+                            </small>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p class="muted">
+                            No recent activity yet.
+                            Solve a question to see it here.
+                        </p>
+
+                    {% endfor %}
+
+
+                    <a
+                        class="side-item"
+                        href="{% url 'progress_dashboard' %}"
+                    >
+
+                        View progress →
+
+                    </a>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- DASHBOARD JAVASCRIPT -->
+
+<script>
+(function () {
+
+    const greeting = document.getElementById("greeting");
+
+    const hour = new Date().getHours();
+
+    greeting.textContent =
+        hour < 5
+            ? "Still up"
+            : hour < 12
+                ? "Good morning"
+                : hour < 17
+                    ? "Good afternoon"
+                    : "Good evening";
+
+
+    const tabs = document.querySelectorAll(".tabs button");
+
+    const panels = document.querySelectorAll(".panel");
+
+    const search = document.getElementById("dashboardSearch");
+
+
+    function update() {
+
+        const value = search.value.trim().toLowerCase();
+
+        const activeTab = document.querySelector(
+            '.tabs [aria-selected="true"]'
+        ).dataset.tab;
+
+
+        panels.forEach(panel => {
+
+            panel.hidden = !value && panel.id !== activeTab;
+
+        });
+
+
+        document.querySelectorAll(".searchable-sheet").forEach(item => {
+
+            const title = item.querySelector("strong")
+                .textContent.toLowerCase();
+
+            item.style.display = title.includes(value) ? "" : "none";
+
+        });
+
+    }
+
+
+    tabs.forEach(tab => {
+
+        tab.addEventListener("click", () => {
+
+            tabs.forEach(button => {
+
+                button.setAttribute(
+                    "aria-selected",
+                    button === tab ? "true" : "false"
+                );
+
+            });
+
+            update();
+
+        });
+
+    });
+
+
+    search.addEventListener("input", update);
+
+})();
+</script>
+
+{% endblock %}

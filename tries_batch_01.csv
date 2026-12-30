@@ -1,0 +1,9 @@
+﻿category,title,difficulty,platform,external_url,order
+Tries,Implement Trie (Prefix Tree),Medium,LeetCode,https://leetcode.com/problems/implement-trie-prefix-tree/,1
+Tries,Design Add and Search Words Data Structure,Medium,LeetCode,https://leetcode.com/problems/design-add-and-search-words-data-structure/,2
+Tries,Word Search II,Hard,LeetCode,https://leetcode.com/problems/word-search-ii/,3
+Tries,Replace Words,Medium,LeetCode,https://leetcode.com/problems/replace-words/,4
+Tries,Longest Word in Dictionary,Medium,LeetCode,https://leetcode.com/problems/longest-word-in-dictionary/,5
+Tries,Map Sum Pairs,Medium,LeetCode,https://leetcode.com/problems/map-sum-pairs/,6
+Tries,Maximum XOR of Two Numbers in an Array,Medium,LeetCode,https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/,7
+Tries,Word Squares,Hard,LeetCode,https://leetcode.com/problems/word-squares/,8

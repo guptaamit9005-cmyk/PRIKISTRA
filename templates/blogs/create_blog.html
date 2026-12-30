@@ -1,0 +1,179 @@
+
+{% extends "base.html" %}
+
+{% block title %}Write Article | Prikistra{% endblock %}
+
+{% block extra_css %}
+<style>
+.editor-container {
+    max-width: 850px;
+    margin: auto;
+    padding: 45px 20px;
+    color: white;
+}
+
+.editor-box {
+    background: #14141e;
+    border: 1px solid #292938;
+    border-radius: 15px;
+    padding: 28px;
+}
+
+.editor-box h1 {
+    margin-bottom: 10px;
+}
+
+.editor-box p {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    background: #0c0c14;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.form-group textarea {
+    min-height: 230px;
+    resize: vertical;
+}
+
+.editor-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.editor-buttons button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #8b5cf6;
+    color: white;
+}
+
+.editor-buttons a {
+    padding: 12px 20px;
+    color: #c4b5fd;
+    text-decoration: none;
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="editor-container">
+
+    <div class="editor-box">
+
+        <h1>
+            {% if post %}Edit Article{% else %}Write an Article{% endif %}
+        </h1>
+
+        <p>Share your knowledge with the Prikistra community.</p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Article Title</label>
+
+                <input
+                    type="text"
+                    name="title"
+                    maxlength="200"
+                    value="{{ post.title|default:'' }}"
+                    placeholder="Enter your article title"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Short Description</label>
+
+                <input
+                    type="text"
+                    name="excerpt"
+                    maxlength="300"
+                    value="{{ post.excerpt|default:'' }}"
+                    placeholder="Write a short introduction"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+
+                <input
+                    type="text"
+                    name="category"
+                    value="{{ post.category|default:'General' }}"
+                    placeholder="Python, AI/ML, Web Development..."
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Article Content</label>
+
+                <textarea
+                    name="content"
+                    placeholder="Start writing your article..."
+                    required
+                >{{ post.content|default:'' }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Publish Status</label>
+
+                <select name="status">
+
+                    <option value="Draft"
+                        {% if not post or post.status == "Draft" %}selected{% endif %}>
+                        Save as Draft
+                    </option>
+
+                    <option value="Published"
+                        {% if post.status == "Published" %}selected{% endif %}>
+                        Publish Article
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="editor-buttons">
+
+                <button type="submit">
+                    {% if post %}Update Article{% else %}Save Article{% endif %}
+                </button>
+
+                <a href="{% url 'my_blogs' %}">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,7 @@
+title,category,difficulty,platform,external_url,description,order
+Two Sum,Arrays,Easy,LeetCode,https://leetcode.com/problems/two-sum/,Find two numbers whose sum equals target,1
+Best Time to Buy and Sell Stock,Arrays,Easy,LeetCode,https://leetcode.com/problems/best-time-to-buy-and-sell-stock/,Find maximum profit,2
+Move Zeroes,Arrays,Easy,LeetCode,https://leetcode.com/problems/move-zeroes/,Move zeroes to the end,3
+Valid Anagram,Strings (Basic and Medium),Easy,LeetCode,https://leetcode.com/problems/valid-anagram/,Check whether two strings are anagrams,1
+Binary Search,Binary Search,Easy,LeetCode,https://leetcode.com/problems/binary-search/,Find target in sorted array,1
+Reverse Linked List,Linked-List,Easy,LeetCode,https://leetcode.com/problems/reverse-linked-list/,Reverse a singly linked list,1

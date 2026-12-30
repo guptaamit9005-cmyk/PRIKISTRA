@@ -1,0 +1,241 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ course.title }} | Prikistra{% endblock %}
+
+{% block extra_css %}
+<style>
+.course-detail {
+    max-width: 950px;
+    margin: auto;
+    padding: 45px 20px;
+    color: white;
+}
+
+.course-header {
+    background: #151522;
+    border: 1px solid #302b42;
+    border-radius: 15px;
+    padding: 28px;
+    margin-bottom: 28px;
+}
+
+.course-header h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.course-header p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+.course-button {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.progress-track {
+    height: 10px;
+    background: #292938;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #8b5cf6;
+}
+
+.module-card {
+    background: #14141e;
+    border: 1px solid #2b2b3a;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.module-card h2 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.lesson-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid #292938;
+}
+
+.lesson-row a {
+    color: #c4b5fd;
+    text-decoration: none;
+}
+
+.lesson-done {
+    color: #4ade80;
+    font-size: 13px;
+}
+
+.login-note {
+    color: #fbbf24;
+    margin-top: 15px;
+}
+
+@media(max-width: 600px) {
+    .course-header h1 {
+        font-size: 25px;
+    }
+
+    .lesson-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="course-detail">
+
+    <div class="course-header">
+
+        <h1>{{ course.title }}</h1>
+
+        <p>{{ course.description }}</p>
+
+        <p>Level: {{ course.level }}</p>
+
+        {% if course.instructor %}
+            <p>Instructor: {{ course.instructor }}</p>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+
+            {% if is_enrolled %}
+
+                <h3>Course Progress: {{ percentage }}%</h3>
+
+                <div class="progress-track">
+                    <div
+                        class="progress-fill"
+                        style="width: {{ percentage }}%;"
+                    ></div>
+                </div>
+
+                <p>
+                    {{ completed_lessons }} of {{ total_lessons }} lessons completed
+                </p>
+
+                <a href="{% url 'my_courses' %}" class="course-button">
+                    My Courses →
+                </a>
+
+            {% else %}
+
+                <form method="POST"
+                      action="{% url 'enroll_course' course.slug %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="course-button">
+                        Enroll Now
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        {% else %}
+
+            <p class="login-note">
+                Login to enroll and track your course progress.
+            </p>
+
+            <a href="{% url 'login' %}" class="course-button">
+                Login
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <h2>Course Curriculum</h2>
+
+    {% for module in modules %}
+
+        <div class="module-card">
+
+            <h2>
+                Module {{ forloop.counter }}: {{ module.title }}
+            </h2>
+
+            {% if module.description %}
+                <p>{{ module.description }}</p>
+            {% endif %}
+
+            {% for lesson in module.lessons.all %}
+
+                {% if lesson.is_published %}
+
+                    <div class="lesson-row">
+
+                        <div>
+                            <strong>{{ lesson.title }}</strong>
+
+                            {% if lesson.duration_minutes %}
+                                <small>
+                                    · {{ lesson.duration_minutes }} minutes
+                                </small>
+                            {% endif %}
+                        </div>
+
+                        {% if is_enrolled %}
+
+                            <div>
+                                {% if lesson.id in completed_lesson_ids %}
+                                    <span class="lesson-done">Completed ✓</span>
+                                {% endif %}
+
+                                <a href="{% url 'lesson_detail' lesson.id %}">
+                                    Open Lesson →
+                                </a>
+                            </div>
+
+                        {% else %}
+
+                            <span>Enroll to access</span>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+            {% empty %}
+
+                <p>No lessons added to this module yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    {% empty %}
+
+        <p>No modules added to this course yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

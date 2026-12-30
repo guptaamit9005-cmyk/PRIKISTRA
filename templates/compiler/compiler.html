@@ -1,0 +1,289 @@
+
+{% extends "base.html" %}
+
+{% block title %}Online Compiler | Prikistra{% endblock %}
+
+{% block extra_css %}
+<style>
+.compiler-container {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 20px;
+    color: #fff;
+}
+
+.compiler-heading {
+    margin-bottom: 25px;
+}
+
+.compiler-heading h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.compiler-heading p {
+    color: #aaa;
+}
+
+.compiler-panel {
+    background: #11111a;
+    border: 1px solid #292938;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.compiler-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.compiler-toolbar select {
+    background: #1c1c2a;
+    color: white;
+    border: 1px solid #38384c;
+    border-radius: 8px;
+    padding: 11px 16px;
+}
+
+.run-btn {
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.run-btn:hover {
+    background: #7541df;
+}
+
+.run-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.code-area, .input-area {
+    width: 100%;
+    background: #090910;
+    color: #d6d6e7;
+    border: 1px solid #303044;
+    border-radius: 10px;
+    padding: 18px;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.code-area {
+    min-height: 350px;
+    line-height: 1.7;
+}
+
+.input-area {
+    min-height: 100px;
+    margin-top: 10px;
+}
+
+.section-label {
+    display: block;
+    margin: 20px 0 8px;
+    font-weight: 600;
+}
+
+.output-box {
+    background: #090910;
+    border: 1px solid #303044;
+    border-radius: 10px;
+    min-height: 120px;
+    padding: 18px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #a7f3d0;
+    font-family: Consolas, monospace;
+}
+
+.status-text {
+    color: #aaa;
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .compiler-heading h1 {
+        font-size: 26px;
+    }
+
+    .compiler-container {
+        padding: 12px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="compiler-container">
+
+    <div class="compiler-heading">
+        <h1>Online Code Compiler</h1>
+        <p>Write, run and practice your programming skills.</p>
+    </div>
+
+    <div class="compiler-panel">
+
+        <form id="compilerForm">
+
+            {% csrf_token %}
+
+            <div class="compiler-toolbar">
+
+                <select id="language">
+                    <option value="python">Python 3</option>
+                    <option value="cpp">C++</option>
+                    <option value="c">C</option>
+                </select>
+
+                <button type="submit" class="run-btn" id="runButton">
+                    ▶ Run Code
+                </button>
+
+            </div>
+
+            <label class="section-label">Code Editor</label>
+
+            <textarea
+                id="code"
+                class="code-area"
+                spellcheck="false"
+                placeholder="Write your code here..."
+            >print("Hello, Prikistra!")</textarea>
+
+            <label class="section-label">Custom Input (STDIN)</label>
+
+            <textarea
+                id="stdin"
+                class="input-area"
+                placeholder="Enter your input here..."
+            ></textarea>
+
+            <label class="section-label">Output</label>
+
+            <div id="output" class="output-box">
+                Your output will appear here...
+            </div>
+
+            <div id="status" class="status-text"></div>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+const compilerForm = document.getElementById("compilerForm");
+
+compilerForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const code = document.getElementById("code").value;
+    const language = document.getElementById("language").value;
+    const stdin = document.getElementById("stdin").value;
+
+    const output = document.getElementById("output");
+    const status = document.getElementById("status");
+    const button = document.getElementById("runButton");
+
+    const csrfToken = document.querySelector(
+        '[name=csrfmiddlewaretoken]'
+    ).value;
+
+    if (!code.trim()) {
+        output.textContent = "Please write some code first.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Running...";
+    output.textContent = "Submitting code to compiler...";
+    status.textContent = "";
+
+    try {
+
+        const response = await fetch("{% url 'run_code' %}", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": csrfToken
+            },
+
+            body: new URLSearchParams({
+                code: code,
+                language: language,
+                stdin: stdin
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            output.textContent = data.error || "Execution failed.";
+            return;
+        }
+
+        let result = "";
+
+        if (data.output) {
+            result += data.output;
+        }
+
+        if (data.compile_output) {
+            result += (result ? "\n\n" : "") +
+                "Compilation Error:\n" + data.compile_output;
+        }
+
+        if (data.error) {
+            result += (result ? "\n\n" : "") +
+                "Runtime Error:\n" + data.error;
+        }
+
+        output.textContent = result || "Program executed. No output.";
+
+        status.textContent =
+            "Status: " + data.status +
+            " | Time: " + (data.time ?? "N/A") +
+            " | Memory: " + (data.memory ?? "N/A");
+
+    }
+
+    catch (error) {
+
+        output.textContent =
+            "Unable to connect to compiler. Please try again.";
+
+        console.error("Compiler Error:", error);
+
+    }
+
+    finally {
+
+        button.disabled = false;
+        button.textContent = "▶ Run Code";
+
+    }
+
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+﻿category,title,difficulty,platform,external_url,order
+Beginner Problems,Build Array from Permutation,Easy,LeetCode,https://leetcode.com/problems/build-array-from-permutation/,1
+Beginner Problems,Concatenation of Array,Easy,LeetCode,https://leetcode.com/problems/concatenation-of-array/,2
+Beginner Problems,Running Sum of 1d Array,Easy,LeetCode,https://leetcode.com/problems/running-sum-of-1d-array/,3
+Beginner Problems,Richest Customer Wealth,Easy,LeetCode,https://leetcode.com/problems/richest-customer-wealth/,4
+Beginner Problems,Shuffle the Array,Easy,LeetCode,https://leetcode.com/problems/shuffle-the-array/,5
+Beginner Problems,Kids With the Greatest Number of Candies,Easy,LeetCode,https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/,6
+Beginner Problems,Number of Good Pairs,Easy,LeetCode,https://leetcode.com/problems/number-of-good-pairs/,7
+Beginner Problems,How Many Numbers Are Smaller Than the Current Number,Easy,LeetCode,https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/,8
+Beginner Problems,Create Target Array in the Given Order,Easy,LeetCode,https://leetcode.com/problems/create-target-array-in-the-given-order/,9
+Beginner Problems,Count Items Matching a Rule,Easy,LeetCode,https://leetcode.com/problems/count-items-matching-a-rule/,10
+Beginner Problems,Find the Highest Altitude,Easy,LeetCode,https://leetcode.com/problems/find-the-highest-altitude/,11
+Beginner Problems,Flipping an Image,Easy,LeetCode,https://leetcode.com/problems/flipping-an-image/,12
+Beginner Problems,Matrix Diagonal Sum,Easy,LeetCode,https://leetcode.com/problems/matrix-diagonal-sum/,13
+Beginner Problems,Find Numbers with Even Number of Digits,Easy,LeetCode,https://leetcode.com/problems/find-numbers-with-even-number-of-digits/,14
+Beginner Problems,Number of Steps to Reduce a Number to Zero,Easy,LeetCode,https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/,15
+Beginner Problems,Subtract the Product and Sum of Digits of an Integer,Easy,LeetCode,https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/,16
+Beginner Problems,Reverse Integer,Medium,LeetCode,https://leetcode.com/problems/reverse-integer/,17
+Beginner Problems,Palindrome Number,Easy,LeetCode,https://leetcode.com/problems/palindrome-number/,18
+Beginner Problems,Armstrong Number,Easy,GeeksforGeeks,https://www.geeksforgeeks.org/problems/armstrong-numbers2727/1,19
+Beginner Problems,GCD of Two Numbers,Easy,GeeksforGeeks,https://www.geeksforgeeks.org/problems/gcd-of-two-numbers3459/1,20

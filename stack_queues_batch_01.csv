@@ -1,0 +1,13 @@
+﻿category,title,difficulty,platform,external_url,order
+Stack / Queues,Valid Parentheses,Easy,LeetCode,https://leetcode.com/problems/valid-parentheses/,3
+Stack / Queues,Implement Stack using Queues,Easy,LeetCode,https://leetcode.com/problems/implement-stack-using-queues/,4
+Stack / Queues,Implement Queue using Stacks,Easy,LeetCode,https://leetcode.com/problems/implement-queue-using-stacks/,5
+Stack / Queues,Min Stack,Medium,LeetCode,https://leetcode.com/problems/min-stack/,6
+Stack / Queues,Next Greater Element I,Easy,LeetCode,https://leetcode.com/problems/next-greater-element-i/,7
+Stack / Queues,Daily Temperatures,Medium,LeetCode,https://leetcode.com/problems/daily-temperatures/,8
+Stack / Queues,Online Stock Span,Medium,LeetCode,https://leetcode.com/problems/online-stock-span/,9
+Stack / Queues,Asteroid Collision,Medium,LeetCode,https://leetcode.com/problems/asteroid-collision/,10
+Stack / Queues,Sliding Window Maximum,Hard,LeetCode,https://leetcode.com/problems/sliding-window-maximum/,11
+Stack / Queues,Implement Queue using Array,Easy,GeeksforGeeks,https://www.geeksforgeeks.org/queue-data-structure/,12
+Stack / Queues,The Celebrity Problem,Medium,GeeksforGeeks,https://www.geeksforgeeks.org/problems/the-celebrity-problem/1,13
+Stack / Queues,LRU Cache,Medium,LeetCode,https://leetcode.com/problems/lru-cache/,14

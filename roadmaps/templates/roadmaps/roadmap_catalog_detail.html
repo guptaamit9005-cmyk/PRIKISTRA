@@ -1,0 +1,237 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ roadmap.title }} | Prikistra{% endblock %}
+
+{% block extra_css %}
+<style>
+.roadmap-detail-page {
+    background: #161617;
+    color: #f5f5f7;
+    min-height: 100vh;
+    padding: 36px 5%;
+}
+.roadmap-detail-container { max-width: 1050px; margin: auto; }
+.roadmap-back {
+    display: inline-block;
+    color: #b69aff;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+.roadmap-detail-hero {
+    background: #1f1f21;
+    border: 1px solid #2d2d30;
+    border-radius: 19px;
+    padding: 32px;
+    margin-bottom: 28px;
+}
+.roadmap-detail-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    background: #30263f;
+    border: 1px solid #49365f;
+    border-radius: 14px;
+    font-size: 26px;
+    margin-bottom: 17px;
+}
+.roadmap-detail-category {
+    color: #c4a7ff;
+    font-size: 12px;
+    font-weight: 700;
+}
+.roadmap-detail-hero h1 {
+    font-size: clamp(30px, 5vw, 43px);
+    margin: 10px 0;
+}
+.roadmap-detail-hero p {
+    color: #b8b8c2;
+    line-height: 1.8;
+}
+.roadmap-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+}
+.roadmap-detail-meta span {
+    background: #29292e;
+    border: 1px solid #37373e;
+    border-radius: 8px;
+    padding: 8px 11px;
+    color: #d1d1d7;
+    font-size: 11px;
+}
+.roadmap-detail-section-title {
+    font-size: 22px;
+    margin: 30px 0 17px;
+}
+.roadmap-phase {
+    position: relative;
+    background: #1f1f21;
+    border: 1px solid #2d2d30;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 15px;
+}
+.roadmap-phase-number {
+    display: inline-block;
+    background: #30263f;
+    color: #c4a7ff;
+    border: 1px solid #49365f;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+.roadmap-phase h3 {
+    font-size: 17px;
+    margin-bottom: 13px;
+}
+.roadmap-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.roadmap-topics li {
+    color: #c7c7d0;
+    background: #29292e;
+    border: 1px solid #37373e;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+.roadmap-project {
+    border-top: 1px solid #34343b;
+    padding-top: 13px;
+    margin-top: 16px;
+    color: #b8b8c2;
+    font-size: 13px;
+    line-height: 1.7;
+}
+.roadmap-project strong { color: #c4a7ff; }
+.roadmap-final {
+    background: #1f1f21;
+    border: 1px solid #49365f;
+    border-radius: 15px;
+    padding: 23px;
+    margin: 25px 0;
+}
+.roadmap-final h3 {
+    color: #c4a7ff;
+    margin-bottom: 9px;
+}
+.roadmap-final p {
+    color: #d1d1d7;
+    line-height: 1.8;
+}
+.roadmap-external {
+    display: inline-block;
+    background: #8054e9;
+    color: white !important;
+    padding: 12px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 16px;
+}
+.roadmap-external:hover { background: #966ff5; }
+@media(max-width: 600px) {
+    .roadmap-detail-page { padding: 23px 4%; }
+    .roadmap-detail-hero { padding: 23px 18px; }
+    .roadmap-phase { padding: 18px; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="roadmap-detail-page">
+<div class="roadmap-detail-container">
+
+    <a href="{% url 'roadmap_catalog' %}" class="roadmap-back">
+        ← Back to all roadmaps
+    </a>
+
+    <section class="roadmap-detail-hero">
+
+        <div class="roadmap-detail-icon">
+            {{ roadmap.icon }}
+        </div>
+
+        <div class="roadmap-detail-category">
+            {{ roadmap.category }}
+        </div>
+
+        <h1>{{ roadmap.title }}</h1>
+
+        <p>{{ roadmap.description }}</p>
+
+        <div class="roadmap-detail-meta">
+            <span>{{ roadmap.level }}</span>
+            <span>{{ roadmap.duration }}</span>
+            <span>{{ roadmap.phases|length }} Learning Phases</span>
+        </div>
+
+        <a
+            href="{{ roadmap.external_url }}"
+            class="roadmap-external"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Open Visual Roadmap ↗
+        </a>
+
+    </section>
+
+
+    <h2 class="roadmap-detail-section-title">
+        Your Learning Journey
+    </h2>
+
+    {% for phase in roadmap.phases %}
+
+        <section class="roadmap-phase">
+
+            <span class="roadmap-phase-number">
+                PHASE {{ forloop.counter }}
+            </span>
+
+            <h3>{{ phase.title }}</h3>
+
+            <ul class="roadmap-topics">
+                {% for topic in phase.topics %}
+                    <li>{{ topic }}</li>
+                {% endfor %}
+            </ul>
+
+            <div class="roadmap-project">
+                <strong>Checkpoint Project:</strong>
+                {{ phase.project }}
+            </div>
+
+        </section>
+
+    {% endfor %}
+
+
+    <section class="roadmap-final">
+
+        <h3>🏆 Final Capstone Project</h3>
+
+        <p>{{ roadmap.final_project }}</p>
+
+    </section>
+
+
+    <a href="{% url 'roadmap_catalog' %}" class="roadmap-back">
+        ← Explore more roadmaps
+    </a>
+
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,136 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Roadmap Progress | Prikistra{% endblock %}
+
+{% block extra_css %}
+<style>
+.my-progress-container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 45px 20px;
+    color: white;
+}
+
+.my-progress-container h1 {
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.progress-card {
+    background: #14141e;
+    border: 1px solid #2d2d3b;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+}
+
+.progress-card h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 10px;
+    background: #292938;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #8b5cf6;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #aaa;
+    flex-wrap: wrap;
+}
+
+.view-roadmap {
+    display: inline-block;
+    margin-top: 18px;
+    color: #c4b5fd;
+    text-decoration: none;
+}
+
+.empty-message {
+    padding: 30px;
+    background: #14141e;
+    border-radius: 12px;
+    color: #aaa;
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="my-progress-container">
+
+    <h1>My Learning Progress</h1>
+
+    <p class="subtitle">
+        Track your career roadmap completion.
+    </p>
+
+    {% for item in roadmap_progress %}
+
+        <div class="progress-card">
+
+            <h2>{{ item.roadmap.title }}</h2>
+
+            <p>
+                {{ item.roadmap.target_role }}
+            </p>
+
+            <div class="progress-track">
+                <div
+                    class="progress-fill"
+                    style="width: {{ item.percentage }}%;"
+                ></div>
+            </div>
+
+            <div class="progress-info">
+
+                <span>
+                    {{ item.completed_steps }} /
+                    {{ item.total_steps }} Steps Completed
+                </span>
+
+                <strong>{{ item.percentage }}%</strong>
+
+            </div>
+
+            <a
+                href="{% url 'roadmap_detail' item.roadmap.slug %}"
+                class="view-roadmap"
+            >
+                Continue Learning →
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-message">
+            <h3>No roadmaps available yet.</h3>
+            <p>Explore roadmaps to start your learning journey.</p>
+            <a href="{% url 'roadmap_list' %}">
+                Explore Roadmaps →
+            </a>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

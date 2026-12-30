@@ -1,0 +1,430 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Prep Hub | Prikistra{% endblock %}
+
+{% block content %}
+
+<div class="prep-page">
+
+    <!-- HEADER -->
+    <div class="prep-header">
+        <a href="/" class="back-link">←</a>
+        <h2>Prep Hub</h2>
+    </div>
+
+    <!-- TRACK TABS -->
+    <div class="prep-tabs">
+        <a href="?track=DSA"
+           class="{% if track == 'DSA' %}active{% endif %}">
+            DSA
+        </a>
+
+        <a href="?track=CORE_CS"
+           class="{% if track == 'CORE_CS' %}active{% endif %}">
+            Core CS
+        </a>
+
+        <a href="?track=SYSTEM_DESIGN"
+           class="{% if track == 'SYSTEM_DESIGN' %}active{% endif %}">
+            System Design
+        </a>
+    </div>
+
+    <main class="prep-container">
+
+        <!-- INTRO -->
+        <section class="prep-intro">
+            {% if track == "DSA" %}
+                <h2>Most platforms have one DSA course. We don't!</h2>
+                <p>Choose your learning path, practice questions and master problem solving.</p>
+            {% elif track == "CORE_CS" %}
+                <h2>Build strong Computer Science fundamentals.</h2>
+                <p>Prepare DBMS, Operating Systems, Computer Networks and more.</p>
+            {% else %}
+                <h2>Learn to design systems like an engineer.</h2>
+                <p>Master low-level design, high-level design and real-world architecture.</p>
+            {% endif %}
+        </section>
+
+        <!-- SEARCH -->
+        <form method="GET" class="prep-search">
+            <input type="hidden" name="track" value="{{ track }}">
+
+            <input
+                type="text"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Search sheets and topics..."
+            >
+
+            <select name="category">
+                <option value="">All Categories</option>
+                {% for category in categories %}
+                    <option value="{{ category.slug }}"
+                        {% if selected_category == category.slug %}selected{% endif %}>
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Search</button>
+
+            <a href="?track={{ track }}">Reset</a>
+        </form>
+
+        <!-- STATISTICS -->
+        <div class="prep-stats">
+            <span>{{ total_sheets }} Learning Sheets</span>
+            <span>{{ total_questions }} Practice Questions</span>
+        </div>
+
+        <!-- TIMELINE SECTIONS -->
+        <div class="prep-timeline">
+
+            {% for section in sheet_sections %}
+
+                <section class="timeline-section">
+
+                    <div class="timeline-heading">
+                        <span class="timeline-dot"></span>
+                        <h3>{{ section.title }}</h3>
+                    </div>
+
+                    <div class="timeline-content">
+
+                        {% for sheet in section.sheets %}
+
+                            <a href="{% url 'sheet_detail' sheet.slug %}"
+                               class="prep-sheet-card">
+
+                                <div class="prep-sheet-icon">
+                                    {% if track == "DSA" %}
+                                        &lt;/&gt;
+                                    {% elif track == "CORE_CS" %}
+                                        DB
+                                    {% else %}
+                                        SD
+                                    {% endif %}
+                                </div>
+
+                                <div class="prep-sheet-info">
+                                    <h4>{{ sheet.title }}</h4>
+
+                                    <p>
+                                        {{ sheet.description|default:"Start learning with this structured practice sheet."|truncatewords:20 }}
+                                    </p>
+
+                                    <div class="prep-sheet-meta">
+                                        <span>{{ sheet.question_count }} Questions</span>
+
+                                        {% for category in sheet.categories.all %}
+                                            <span>{{ category.name }}</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+                                <div class="prep-sheet-arrow">→</div>
+
+                            </a>
+
+                        {% endfor %}
+
+                    </div>
+
+                </section>
+
+            {% empty %}
+
+                <div class="prep-empty">
+                    <h3>No sheets available yet</h3>
+                    <p>
+                        Published sheets for this section will appear here.
+                        Please check back later.
+                    </p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+.prep-page {
+    min-height: 100vh;
+    background: #080808;
+    color: #f5f5f5;
+    padding-bottom: 70px;
+}
+
+.prep-header {
+    height: 55px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 25px;
+    border-bottom: 1px solid #242424;
+}
+
+.prep-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.back-link {
+    color: white;
+    text-decoration: none;
+    font-size: 25px;
+}
+
+.prep-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid #292929;
+    padding: 0 15px;
+}
+
+.prep-tabs a {
+    text-align: center;
+    padding: 19px 10px 14px;
+    color: #888;
+    text-decoration: none;
+    font-size: 14px;
+    border-bottom: 2px solid transparent;
+}
+
+.prep-tabs a.active {
+    color: white;
+    border-bottom-color: #5795ff;
+}
+
+.prep-container {
+    max-width: 1500px;
+    margin: auto;
+    padding: 28px 30px;
+}
+
+.prep-intro {
+    margin-bottom: 25px;
+}
+
+.prep-intro h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.prep-intro p {
+    color: #999;
+    font-size: 14px;
+}
+
+.prep-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.prep-search input,
+.prep-search select {
+    background: #151515;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 12px 14px;
+    outline: none;
+}
+
+.prep-search input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.prep-search button,
+.prep-search a {
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 11px 18px;
+    color: white;
+    text-decoration: none;
+    background: #222;
+    cursor: pointer;
+}
+
+.prep-search button {
+    background: #3478e5;
+    border-color: #3478e5;
+}
+
+.prep-stats {
+    display: flex;
+    gap: 20px;
+    color: #999;
+    font-size: 12px;
+    margin-bottom: 28px;
+}
+
+.prep-timeline {
+    border-left: 1px solid #303030;
+    margin-left: 8px;
+}
+
+.timeline-section {
+    position: relative;
+    padding: 0 0 28px 22px;
+}
+
+.timeline-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.timeline-heading h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -5px;
+    width: 9px;
+    height: 9px;
+    background: #5795ff;
+    border-radius: 50%;
+}
+
+.timeline-content {
+    display: grid;
+    gap: 10px;
+}
+
+.prep-sheet-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #1b1b1b;
+    border: 1px solid #252525;
+    border-radius: 14px;
+    padding: 16px;
+    text-decoration: none;
+    color: white;
+    transition: .2s;
+}
+
+.prep-sheet-card:hover {
+    background: #242424;
+    border-color: #5795ff;
+    transform: translateX(3px);
+}
+
+.prep-sheet-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #292929;
+    color: #8db6ff;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.prep-sheet-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.prep-sheet-info h4 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.prep-sheet-info p {
+    font-size: 12px;
+    color: #999;
+    line-height: 1.6;
+}
+
+.prep-sheet-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 9px;
+}
+
+.prep-sheet-meta span {
+    font-size: 11px;
+    color: #aaa;
+}
+
+.prep-sheet-arrow {
+    color: #aaa;
+    font-size: 20px;
+}
+
+.prep-empty {
+    padding: 45px 20px;
+    text-align: center;
+    background: #171717;
+    border-radius: 12px;
+}
+
+.prep-empty p {
+    color: #999;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+@media(max-width: 650px) {
+
+    .prep-container {
+        padding: 22px 15px;
+    }
+
+    .prep-intro h2 {
+        font-size: 18px;
+    }
+
+    .prep-search {
+        flex-direction: column;
+    }
+
+    .prep-search input,
+    .prep-search select,
+    .prep-search button,
+    .prep-search a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .prep-stats {
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .prep-sheet-card {
+        padding: 12px;
+        gap: 11px;
+    }
+
+    .prep-sheet-icon {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+</style>
+
+{% endblock %}

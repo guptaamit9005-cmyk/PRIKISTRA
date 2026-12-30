@@ -1,0 +1,9 @@
+﻿category,title,difficulty,platform,external_url,order
+Strings (Basic and Medium),Valid Palindrome,Easy,LeetCode,https://leetcode.com/problems/valid-palindrome/,1
+Strings (Basic and Medium),Reverse String,Easy,LeetCode,https://leetcode.com/problems/reverse-string/,2
+Strings (Basic and Medium),Reverse Words in a String,Medium,LeetCode,https://leetcode.com/problems/reverse-words-in-a-string/,3
+Strings (Basic and Medium),Longest Common Prefix,Easy,LeetCode,https://leetcode.com/problems/longest-common-prefix/,4
+Strings (Basic and Medium),Find the Index of the First Occurrence in a String,Easy,LeetCode,https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/,5
+Strings (Basic and Medium),String to Integer (atoi),Medium,LeetCode,https://leetcode.com/problems/string-to-integer-atoi/,6
+Strings (Basic and Medium),Roman to Integer,Easy,LeetCode,https://leetcode.com/problems/roman-to-integer/,7
+Strings (Basic and Medium),Longest Substring Without Repeating Characters,Medium,LeetCode,https://leetcode.com/problems/longest-substring-without-repeating-characters/,8

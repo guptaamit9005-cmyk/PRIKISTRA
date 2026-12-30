@@ -1,0 +1,18 @@
+title,category,difficulty,platform,external_url,description,order
+Two Sum,Arrays,Easy,LeetCode,https://leetcode.com/problems/two-sum/,Find two numbers whose sum equals target,1
+Best Time to Buy and Sell Stock,Arrays,Easy,LeetCode,https://leetcode.com/problems/best-time-to-buy-and-sell-stock/,Find maximum profit,2
+Contains Duplicate,Arrays,Easy,LeetCode,https://leetcode.com/problems/contains-duplicate/,Check for duplicate values,3
+Move Zeroes,Arrays,Easy,LeetCode,https://leetcode.com/problems/move-zeroes/,Move zeroes to the end,4
+Maximum Subarray,Arrays,Medium,LeetCode,https://leetcode.com/problems/maximum-subarray/,Find maximum subarray sum,5
+Binary Search,Binary Search,Easy,LeetCode,https://leetcode.com/problems/binary-search/,Search in sorted array,1
+Search Insert Position,Binary Search,Easy,LeetCode,https://leetcode.com/problems/search-insert-position/,Find insertion position,2
+Valid Anagram,Strings (Basic and Medium),Easy,LeetCode,https://leetcode.com/problems/valid-anagram/,Check anagram strings,1
+Valid Palindrome,Strings (Basic and Medium),Easy,LeetCode,https://leetcode.com/problems/valid-palindrome/,Check palindrome string,2
+Reverse Linked List,Linked-List,Easy,LeetCode,https://leetcode.com/problems/reverse-linked-list/,Reverse a linked list,1
+Middle of the Linked List,Linked-List,Easy,LeetCode,https://leetcode.com/problems/middle-of-the-linked-list/,Find middle node,2
+Valid Parentheses,Stack / Queues,Easy,LeetCode,https://leetcode.com/problems/valid-parentheses/,Check valid brackets,1
+Implement Queue using Stacks,Stack / Queues,Easy,LeetCode,https://leetcode.com/problems/implement-queue-using-stacks/,Implement queue using stacks,2
+Maximum Depth of Binary Tree,Binary Trees,Easy,LeetCode,https://leetcode.com/problems/maximum-depth-of-binary-tree/,Find maximum tree depth,1
+Invert Binary Tree,Binary Trees,Easy,LeetCode,https://leetcode.com/problems/invert-binary-tree/,Invert a binary tree,2
+Number of Islands,Graphs,Medium,LeetCode,https://leetcode.com/problems/number-of-islands/,Count connected islands,1
+Climbing Stairs,Dynamic Programming,Easy,LeetCode,https://leetcode.com/problems/climbing-stairs/,Count possible climbing ways,1

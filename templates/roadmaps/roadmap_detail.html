@@ -1,0 +1,233 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ roadmap.title }} | Prikistra{% endblock %}
+
+{% block extra_css %}
+<style>
+.detail-container {
+    max-width: 950px;
+    margin: auto;
+    padding: 45px 20px;
+    color: white;
+}
+
+.detail-header {
+    background: #151522;
+    border: 1px solid #302b42;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.detail-header h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.detail-header p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+.progress-track {
+    height: 10px;
+    background: #292938;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #8b5cf6;
+    transition: width .3s;
+}
+
+.step-card {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: #14141e;
+    border: 1px solid #2a2a38;
+    border-radius: 13px;
+    padding: 22px;
+    margin-bottom: 15px;
+}
+
+.step-number {
+    min-width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: #30244e;
+    color: #c4b5fd;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.step-content {
+    flex: 1;
+}
+
+.step-content h3 {
+    margin-bottom: 8px;
+}
+
+.step-content p {
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.step-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.step-actions a {
+    color: #c4b5fd;
+    text-decoration: none;
+}
+
+.complete-btn {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #8b5cf6;
+    color: white;
+    cursor: pointer;
+}
+
+.completed {
+    border-color: #16a34a;
+}
+
+.login-note {
+    color: #fbbf24;
+    margin-top: 12px;
+}
+
+@media(max-width: 600px) {
+    .detail-header h1 {
+        font-size: 25px;
+    }
+
+    .step-card {
+        padding: 15px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="detail-container">
+
+    <div class="detail-header">
+
+        <h1>{{ roadmap.title }}</h1>
+
+        <p>{{ roadmap.description }}</p>
+
+        <p>
+            Level: {{ roadmap.level }}
+            {% if roadmap.duration %}
+                | Duration: {{ roadmap.duration }}
+            {% endif %}
+        </p>
+
+        <h3>My Roadmap Progress: {{ percentage }}%</h3>
+
+        <div class="progress-track">
+            <div
+                class="progress-fill"
+                style="width: {{ percentage }}%;"
+            ></div>
+        </div>
+
+        <p>
+            {{ completed_steps }} of {{ total_steps }} steps completed
+        </p>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'my_roadmap_progress' %}">
+                View All My Roadmap Progress →
+            </a>
+        {% else %}
+            <p class="login-note">
+                Login to track your learning progress.
+            </p>
+        {% endif %}
+
+    </div>
+
+    <h2>Learning Steps</h2>
+
+    {% for step in steps %}
+
+        <div class="step-card
+            {% if step.id in completed_step_ids %}completed{% endif %}">
+
+            <div class="step-number">
+                {{ forloop.counter }}
+            </div>
+
+            <div class="step-content">
+
+                <h3>{{ step.title }}</h3>
+
+                <p>{{ step.description|linebreaksbr }}</p>
+
+                {% if step.estimated_hours %}
+                    <p>Estimated time: {{ step.estimated_hours }} hours</p>
+                {% endif %}
+
+                <div class="step-actions">
+
+                    {% if step.resource_url %}
+                        <a href="{{ step.resource_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Learning Resource ↗
+                        </a>
+                    {% endif %}
+
+                    {% if user.is_authenticated %}
+
+                        <form method="POST"
+                              action="{% url 'toggle_roadmap_step' step.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="complete-btn">
+
+                                {% if step.id in completed_step_ids %}
+                                    Mark Incomplete
+                                {% else %}
+                                    Mark Complete
+                                {% endif %}
+
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p>No learning steps have been added yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

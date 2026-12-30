@@ -1,0 +1,16 @@
+﻿category,title,difficulty,platform,external_url,order
+Linked-List,Reverse Linked List,Easy,LeetCode,https://leetcode.com/problems/reverse-linked-list/,3
+Linked-List,Middle of the Linked List,Easy,LeetCode,https://leetcode.com/problems/middle-of-the-linked-list/,4
+Linked-List,Linked List Cycle,Easy,LeetCode,https://leetcode.com/problems/linked-list-cycle/,5
+Linked-List,Merge Two Sorted Lists,Easy,LeetCode,https://leetcode.com/problems/merge-two-sorted-lists/,6
+Linked-List,Remove Nth Node From End of List,Medium,LeetCode,https://leetcode.com/problems/remove-nth-node-from-end-of-list/,7
+Linked-List,Add Two Numbers,Medium,LeetCode,https://leetcode.com/problems/add-two-numbers/,8
+Linked-List,Intersection of Two Linked Lists,Easy,LeetCode,https://leetcode.com/problems/intersection-of-two-linked-lists/,9
+Linked-List,Palindrome Linked List,Easy,LeetCode,https://leetcode.com/problems/palindrome-linked-list/,10
+Linked-List,Linked List Cycle II,Medium,LeetCode,https://leetcode.com/problems/linked-list-cycle-ii/,11
+Linked-List,Rotate List,Medium,LeetCode,https://leetcode.com/problems/rotate-list/,12
+Linked-List,Reverse Nodes in k-Group,Hard,LeetCode,https://leetcode.com/problems/reverse-nodes-in-k-group/,13
+Linked-List,Copy List with Random Pointer,Medium,LeetCode,https://leetcode.com/problems/copy-list-with-random-pointer/,14
+Linked-List,Sort List,Medium,LeetCode,https://leetcode.com/problems/sort-list/,15
+Linked-List,Reorder List,Medium,LeetCode,https://leetcode.com/problems/reorder-list/,16
+Linked-List,Flatten a Multilevel Doubly Linked List,Medium,LeetCode,https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/,17

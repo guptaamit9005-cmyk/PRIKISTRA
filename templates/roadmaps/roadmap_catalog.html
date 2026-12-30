@@ -1,0 +1,292 @@
+
+{% extends "base.html" %}
+
+{% block title %}Career Roadmaps | Prikistra{% endblock %}
+
+{% block extra_css %}
+<style>
+.roadmap-page {
+    background: #161617;
+    color: #f5f5f7;
+    min-height: 100vh;
+    padding: 36px 5%;
+}
+.roadmap-page * { box-sizing: border-box; }
+.roadmap-container { max-width: 1350px; margin: auto; }
+.roadmap-hero {
+    padding: 45px;
+    border: 1px solid #2d2d30;
+    border-radius: 20px;
+    background: #1f1f21;
+    margin-bottom: 28px;
+}
+.roadmap-label {
+    display: inline-block;
+    padding: 7px 12px;
+    border: 1px solid #49365f;
+    border-radius: 30px;
+    background: #30263f;
+    color: #c4a7ff;
+    font-size: 11px;
+    font-weight: 700;
+}
+.roadmap-hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 18px 0 10px;
+    line-height: 1.15;
+}
+.roadmap-hero h1 span { color: #a78bfa; }
+.roadmap-hero p {
+    color: #b8b8c2;
+    line-height: 1.7;
+    max-width: 700px;
+}
+.roadmap-search {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    max-width: 650px;
+}
+.roadmap-search input,
+.roadmap-search select {
+    min-width: 0;
+    flex: 1;
+    background: #161617;
+    border: 1px solid #34343b;
+    color: #fff;
+    border-radius: 9px;
+    padding: 13px;
+}
+.roadmap-search button {
+    border: 0;
+    border-radius: 9px;
+    background: #8b5cf6;
+    color: white;
+    padding: 0 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.roadmap-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 35px;
+}
+.roadmap-stat {
+    padding: 19px;
+    background: #1f1f21;
+    border: 1px solid #2d2d30;
+    border-radius: 14px;
+}
+.roadmap-stat strong {
+    display: block;
+    font-size: 25px;
+    color: #c4a7ff;
+}
+.roadmap-stat span { color: #aaaab3; font-size: 12px; }
+.roadmap-section-title { margin: 35px 0 17px; }
+.roadmap-section-title h2 { font-size: 22px; }
+.roadmap-section-title p {
+    color: #9b9ba1;
+    font-size: 13px;
+    margin-top: 5px;
+}
+.roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+.roadmap-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #1f1f21;
+    border: 1px solid #2d2d30;
+    border-radius: 16px;
+    padding: 21px;
+    transition: .25s;
+    color: #f5f5f7;
+}
+.roadmap-card:hover {
+    transform: translateY(-5px);
+    background: #27272a;
+    border-color: #8054e9;
+}
+.roadmap-card-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    background: #30263f;
+    border: 1px solid #49365f;
+    border-radius: 12px;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+.roadmap-category {
+    color: #c4a7ff;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+.roadmap-card h3 { font-size: 17px; margin: 0 0 9px; }
+.roadmap-card p {
+    color: #b8b8c2;
+    line-height: 1.7;
+    font-size: 12px;
+    flex: 1;
+}
+.roadmap-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+.roadmap-meta span {
+    background: #29292e;
+    border: 1px solid #37373e;
+    color: #c7c7d0;
+    border-radius: 7px;
+    padding: 6px 9px;
+    font-size: 10px;
+}
+.roadmap-skills {
+    color: #aaaab3;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+.roadmap-card-link {
+    display: block;
+    text-align: center;
+    color: white;
+    background: #8054e9;
+    padding: 11px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.roadmap-card-link:hover { background: #966ff5; }
+.roadmap-empty {
+    background: #1f1f21;
+    border: 1px dashed #393940;
+    border-radius: 14px;
+    padding: 35px;
+    text-align: center;
+    color: #aaaab3;
+}
+@media(max-width: 1000px) {
+    .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width: 650px) {
+    .roadmap-page { padding: 22px 4%; }
+    .roadmap-hero { padding: 27px 20px; }
+    .roadmap-grid, .roadmap-stats { grid-template-columns: 1fr; }
+    .roadmap-search { flex-direction: column; }
+    .roadmap-search button { min-height: 44px; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="roadmap-page">
+<div class="roadmap-container">
+
+    <section class="roadmap-hero">
+        <span class="roadmap-label">✦ PRIKISTRA CAREER LIBRARY</span>
+        <h1>Choose Your <span>Learning Roadmap.</span></h1>
+        <p>
+            Explore structured learning paths for software development,
+            AI, data science, computer science and modern technology careers.
+            Learn step by step and build real projects.
+        </p>
+
+        <form method="GET" class="roadmap-search">
+            <input
+                type="search"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Search Python, DSA, AI, Full Stack..."
+            >
+
+            <select name="category">
+                <option value="">All Categories</option>
+                {% for category in categories %}
+                    <option value="{{ category }}"
+                        {% if selected_category == category %}selected{% endif %}>
+                        {{ category }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Search</button>
+        </form>
+    </section>
+
+    <section class="roadmap-stats">
+        <div class="roadmap-stat">
+            <strong>{{ total_roadmaps }}</strong>
+            <span>Learning Roadmaps</span>
+        </div>
+        <div class="roadmap-stat">
+            <strong>{{ categories|length }}</strong>
+            <span>Career Categories</span>
+        </div>
+        <div class="roadmap-stat">
+            <strong>Project Based</strong>
+            <span>Practical Learning</span>
+        </div>
+    </section>
+
+    <div class="roadmap-section-title">
+        <h2>Explore All Roadmaps</h2>
+        <p>Choose a career path and follow its learning phases.</p>
+    </div>
+
+    {% if roadmaps %}
+    <div class="roadmap-grid">
+
+        {% for roadmap in roadmaps %}
+        <article class="roadmap-card">
+
+            <div class="roadmap-card-icon">{{ roadmap.icon }}</div>
+
+            <div class="roadmap-category">{{ roadmap.category }}</div>
+
+            <h3>{{ roadmap.title }}</h3>
+
+            <p>{{ roadmap.description }}</p>
+
+            <div class="roadmap-meta">
+                <span>{{ roadmap.level }}</span>
+                <span>{{ roadmap.duration }}</span>
+                <span>{{ roadmap.phases|length }} Phases</span>
+            </div>
+
+            <div class="roadmap-skills">
+                <strong>Skills:</strong>
+                {{ roadmap.skills|join:", " }}
+            </div>
+
+            <a
+                class="roadmap-card-link"
+                href="{% url 'roadmap_catalog_detail' roadmap.slug %}"
+            >
+                Explore Roadmap →
+            </a>
+
+        </article>
+        {% endfor %}
+
+    </div>
+    {% else %}
+    <div class="roadmap-empty">
+        <h3>No roadmap found</h3>
+        <p>Try a different search or category.</p>
+        <a href="{% url 'roadmap_catalog' %}">View all roadmaps</a>
+    </div>
+    {% endif %}
+
+</div>
+</div>
+{% endblock %}

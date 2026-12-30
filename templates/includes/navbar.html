@@ -1,0 +1,106 @@
+<style>
+  .pk-wrap {
+    height: 76px;
+    padding: 10px 16px;
+    background: #161617;
+  }
+
+  .pk-nav {
+    max-width: 1380px;
+    height: 56px;
+    margin: auto;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: #1a1a1c;
+    border: 1px solid #2c2c30;
+    border-radius: 16px;
+  }
+
+  .pk-nav a {
+    color: #ededee;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .pk-nav .pk-logo {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .pk-logo span {
+    color: #a78bfa;
+  }
+
+  .pk-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 28px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .pk-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pk-nav .pk-user {
+    flex: none;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    background: #2a2a2e;
+  }
+
+  .pk-nav a:hover {
+    color: #c4b5fd;
+  }
+
+  @media (max-width: 850px) {
+    .pk-logo {
+      display: none;
+    }
+
+    .pk-nav {
+      padding: 0 12px;
+    }
+
+    .pk-links {
+      gap: 16px;
+    }
+  }
+</style>
+
+<header class="pk-wrap">
+  <nav class="pk-nav">
+
+    <a class="pk-logo" href="/">Priki<span>stra.</span></a>
+
+    <div class="pk-links">
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'sheet_list' %}">Sheets</a>
+      <a href="{% url 'academic_ghazana' %}">Academic Ghazana</a>
+      <a href="{% url 'gate_ghazana' %}">GATE Ghazana</a>
+      <a href="/roadmaps/">Roadmaps</a>
+      <a href="/compiler/">Online IDE</a>
+    </div>
+
+    {% if request.user.is_authenticated %}
+      <a class="pk-user"
+         href="{% url 'profile' %}"
+         aria-label="My profile">
+        {{ request.user.username|first|upper }}
+      </a>
+    {% else %}
+      <a class="pk-user" href="{% url 'login' %}">Sign in</a>
+    {% endif %}
+
+  </nav>
+</header>

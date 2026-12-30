@@ -1,0 +1,11 @@
+﻿category,title,difficulty,platform,external_url,order
+Strings (Advanced Algo),Find the Index of the First Occurrence in a String,Easy,LeetCode,https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/,1
+Strings (Advanced Algo),Repeated Substring Pattern,Easy,LeetCode,https://leetcode.com/problems/repeated-substring-pattern/,2
+Strings (Advanced Algo),Shortest Palindrome,Hard,LeetCode,https://leetcode.com/problems/shortest-palindrome/,3
+Strings (Advanced Algo),Longest Happy Prefix,Hard,LeetCode,https://leetcode.com/problems/longest-happy-prefix/,4
+Strings (Advanced Algo),Distinct Echo Substrings,Hard,LeetCode,https://leetcode.com/problems/distinct-echo-substrings/,5
+Strings (Advanced Algo),Repeated DNA Sequences,Medium,LeetCode,https://leetcode.com/problems/repeated-dna-sequences/,6
+Strings (Advanced Algo),Longest Duplicate Substring,Hard,LeetCode,https://leetcode.com/problems/longest-duplicate-substring/,7
+Strings (Advanced Algo),String Matching in an Array,Easy,LeetCode,https://leetcode.com/problems/string-matching-in-an-array/,8
+Strings (Advanced Algo),Find All Anagrams in a String,Medium,LeetCode,https://leetcode.com/problems/find-all-anagrams-in-a-string/,9
+Strings (Advanced Algo),Shortest Common Supersequence,Hard,LeetCode,https://leetcode.com/problems/shortest-common-supersequence/,10

@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Prikistra{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <!-- Apne purane base.html ke Bootstrap / CSS links yahan rakho -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    body { background: #131314; color: #ededee; font-family: "DM Sans", system-ui, sans-serif; }
+    .site-main { width: 100%; min-height: calc(100vh - 76px); }
+    .site-message { max-width: 720px; margin: 10px auto; padding: 12px 16px; border: 1px solid #333; border-radius: 10px; }
+  </style>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  {% include "includes/navbar.html" %}
+  {% for message in messages %}<div class="site-message">{{ message }}</div>{% endfor %}
+  <main class="site-main">{% block content %}{% endblock %}</main>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
